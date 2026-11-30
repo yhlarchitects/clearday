@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-page="entryprice">
+<!-- forma-web v1 | WORKSPACE and GRID typography and controls -->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EntryPrice | Competition cost calculator</title>
+<meta name="description" content="Compare the cost of an architecture competition entry with published Zurich jury awards. Test your office's assumptions against seven completed competitions.">
+<style>
+@font-face{font-family:"YHLA Latin";src:local("Univers 55");font-weight:400 500;font-display:swap}
+:root{color-scheme:light;--desk:#e8edf1;--sheet:#fff;--ink:#161819;--muted:#4f575c;--rule:#bcc3c7;--light:#f4f6f7;--link:#1e4c98}
+html[data-theme="dark"]{color-scheme:dark;--desk:#1b1d20;--sheet:#292b2e;--ink:#f2f2f2;--muted:#c4ccd1;--rule:#60656a;--light:#32373a;--link:#a7c8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--desk);color:var(--ink);font:14px/1.5 "YHLA Latin","Univers 55",Arial,sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3,p,dl,dd{margin:0}a{color:var(--link);text-underline-offset:3px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}.frame{max-width:1360px;margin:auto;padding:0 clamp(16px,3.3vw,55px)}header{border-bottom:1px solid var(--rule);background:var(--sheet)}.head{height:62px;display:flex;align-items:center;gap:22px}.brand{font-size:22px;letter-spacing:-.055em;font-weight:500}.head .product{font-size:13px;color:var(--muted)}.theme{margin-left:auto;min-width:40px;min-height:40px;display:grid;place-items:center}.theme svg{width:16px;height:16px}.intro{padding:32px 0 25px}.intro h1{font-size:clamp(28px,3.3vw,45px);line-height:1.1;letter-spacing:-.052em;font-weight:500}.intro p{margin-top:8px;color:var(--muted);max-width:70ch}.desk{display:grid;grid-template-columns:minmax(225px,.68fr) minmax(0,2fr);background:var(--sheet);border:1px solid var(--rule);margin-bottom:18px}.side{border-right:1px solid var(--rule);min-width:0}.side-head,.panel{padding:20px 24px}.side-head{border-bottom:1px solid var(--rule)}h2{font-size:20px;line-height:1.25;letter-spacing:-.03em;font-weight:500}h3{font-size:16px;font-weight:500;letter-spacing:-.02em}.sub,.caption,.meta{color:var(--muted);font-size:13px}.side-head p{margin-top:2px}.project-list{display:grid}.project{padding:11px 24px;display:flex;text-align:left;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--rule);min-height:52px;width:100%;background:var(--sheet);line-height:1.3}.project:hover{background:var(--light)}.project[aria-pressed=true]{background:var(--ink);color:var(--sheet)}.project small{font-size:11px;white-space:nowrap;opacity:.85}.mobile-select{display:none}main{min-width:0}.panel+.panel{border-top:1px solid var(--rule)}.case-line,.section-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}.case-line a{font-size:13px}.case-line h2{font-size:clamp(23px,2.2vw,31px)}.meta{margin:3px 0 17px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--rule)}.metrics div{padding:13px 11px 0 0}.metrics div+div{padding-left:13px;border-left:1px solid var(--rule)}.metrics dt{font-size:12px;color:var(--muted)}.metrics dd{margin-top:4px;font-size:clamp(18px,2vw,29px);letter-spacing:-.045em;line-height:1.18;overflow-wrap:anywhere}.caption{margin-top:11px;max-width:83ch}.source-note{margin-top:5px;font-size:12px;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:13px}.fields label{font-size:13px;display:grid;gap:4px}.fields input,.mobile-select select{width:100%;background:var(--sheet);border:1px solid var(--rule);border-radius:2px;color:var(--ink);padding:7px 9px;min-height:38px}.fields input{font-size:17px}.scenario{margin-top:17px;background:var(--light);padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.scenario small{display:block;font-size:12px;color:var(--muted)}.scenario output{display:block;font-size:clamp(20px,2.8vw,36px);letter-spacing:-.045em;line-height:1.2;margin:4px 0}.scenario p{grid-column:1/-1;font-size:13px;margin-top:6px}.reset{border:1px solid var(--rule);border-radius:20px;padding:4px 12px;font-size:12px}.reset:hover{background:var(--light)}summary{cursor:pointer;font-size:16px;font-weight:500}.optional[open] summary{margin-bottom:7px}.optional output{font-size:18px;display:block;margin-top:12px}.method{max-width:970px;margin:14px 0 42px}.method summary{font-size:13px}.method p{max-width:78ch;color:var(--muted);margin-top:7px}.jump{position:absolute;left:8px;top:-60px;padding:9px;background:var(--sheet)}.jump:focus{top:5px;z-index:2}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:760px){.frame{padding:0 14px}.intro{padding:22px 0 17px}.head{height:54px;gap:12px}.desk{grid-template-columns:1fr}.side{border:0;border-bottom:1px solid var(--rule)}.side-head,.project-list{display:none}.mobile-select{display:block;padding:13px 16px;font-size:13px}.mobile-select select{margin-top:4px;font-size:16px}.panel{padding:17px 16px}.meta{margin-bottom:11px}.fields{gap:7px}.metrics div+div{padding-left:8px}.metrics dt{font-size:11px}.caption,.fields label{font-size:12px}.head .product{font-size:12px}}
+@media(max-width:425px){.head .product{display:none}.scenario{padding:13px 11px}.fields label{font-size:12px}.metrics dd{font-size:18px}.metrics div{padding-right:5px}.panel{padding:15px 13px}.intro p{font-size:13px}.section-line{gap:5px}.fields input{padding:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,.side,.theme,.reset,.method,.optional{display:none}.desk{display:block;border:0}.frame{max-width:none}.intro{padding:5px 0}.panel{break-inside:avoid}body{background:white;color:black}.case-line a{color:black}}
+</style>
+</head><body>
+<a class="jump" href="#card">Skip to price card</a>
+<header><div class="frame head"><span class="brand">EntryPrice</span><span class="product">Architecture competition calculator</span><button class="theme" type="button" id="theme" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></div></header>
+<div class="frame"><div class="intro"><h1>What would this entry cost your office?</h1><p>Choose a completed Zurich competition and compare its published awards with the cost of preparing your bid.</p></div>
+<div class="desk"><aside class="side"><div class="side-head"><h2>Zurich competitions</h2><p class="sub">Seven city jury reports, 2022 to 2026</p></div><div class="project-list" id="project-list" role="group" aria-label="Select competition"></div><label class="mobile-select">Zurich competition<select id="choose"></select></label></aside>
+<main id="card" tabindex="-1"><section class="panel"><div class="case-line"><h2 id="case-name">Betreuungsgebäude Auhofstrasse 28</h2><a id="report" href="https://www.stadt-zuerich.ch/de/aktuell/publikationen/2026/jurybericht-betreuungsgebaeude-auhofstrasse-28.html" target="_blank" rel="noopener">City jury report ↗</a></div><p id="case-meta" class="meta"></p><dl class="metrics"><div><dt>Submitted entries</dt><dd id="entries"></dd></div><div><dt>Ranked awards¹</dt><dd id="awards"></dd></div><div><dt>Awards per entry</dt><dd id="per-entry"></dd></div></dl><p id="case-note" class="caption"></p><p class="source-note">¹ Includes purchases where awarded. The jury allocated prizes to selected teams. The per-entry figure is a historical average across all submissions.</p></section>
+<section class="panel"><div class="section-line"><h2>Your bid budget</h2><button class="reset" type="button" id="reset">Reset example</button></div><p class="sub">Replace the example with your office’s own assumptions.</p><div class="fields"><label>Team hours<input type="number" id="hours" min="0" max="1000000" step="any" value="400" inputmode="decimal"></label><label>Internal cost (CHF/h)<input type="number" id="rate" min="0" max="1000000" step="any" value="60" inputmode="decimal"></label><label>External costs (CHF)<input type="number" id="external" min="0" max="100000000" step="any" value="0" inputmode="decimal"></label></div>
+<div class="scenario" aria-live="polite" aria-atomic="true"><div><small>Estimated bid cost</small><output id="cost"></output></div><div><small id="difference-label">Cost above award average</small><output id="difference"></output></div><p id="calculation"></p></div></section>
+<section class="panel"><details class="optional"><summary>Test a follow-on commission</summary><p class="sub">Design fees are unverified. Enter your own chance of securing the commission to find the fee margin needed to cover your bid. Optionally add the margin you expect after paying for the design work. This scenario excludes prizes and stage allowances.</p><div class="fields"><label>Chance of winning (%)<input type="number" id="chance" min="0" max="100" step="any" placeholder="e.g. 5" inputmode="decimal"></label><label>Net commission margin (CHF)<input type="number" id="margin" min="0" max="1000000000" step="any" placeholder="e.g. 250000" inputmode="decimal"></label></div><output id="contract" aria-live="polite"></output><p class="source-note">Scenario balance = chance × fee margin − bid cost. The probability is supplied by your office. Break-even net margin = bid cost ÷ probability.</p></details></section>
+</main></div>
+<details class="method"><summary>Data and calculation method</summary><p>The seven cases are a selected sample of completed competitions published by the City of Zurich. Open the jury report on each card to check the figures. The award average divides ranked awards and purchases by first-stage submissions. Entry costs use total team hours multiplied by the internal hourly cost, plus external expenses. All outputs are rounded to the nearest franc.</p><p>The original Seoul analysis covered 201 competitions. Published design fees per submitted entry were 6.3 times higher at the 75th percentile than at the 25th. The Zurich cards use contest awards. Follow-on design fees would be needed to repeat the Seoul comparison.</p></details>
+<noscript>Enable JavaScript to select a competition and calculate your office’s bid cost.</noscript></div>
+<script>
+'use strict';
+const cases = [
+  ['Betreuungsgebäude Auhofstrasse 28',2026,89,145000,45000,'betreuungsgebaeude-auhofstrasse-28','One stage',''],
+  ['Thurgauerstrasse Teilgebiet D',2026,46,150000,46000,'thurgauerstrasse-teilgebiet-d','Two stages','Ten teams reached stage two. Stage-two allowances of CHF 100,000 are excluded.'],
+  ['Sporthalle Seefeld',2025,75,163000,40000,'sporthalle-seefeld','One stage',''],
+  ['Gesundheitszentrum und Alterswohnungen Thurgauerstrasse',2025,54,271000,65000,'alterswohnen-thurgauerstrasse','One stage',''],
+  ['Schulanlage Brunnenhof, Etappe 2',2024,47,170000,40000,'schulanlage-brunnenhof','One stage, anonymous revision','A separate CHF 25,000 revision payment is excluded.'],
+  ['Wohnsiedlung Heidi Abel',2023,43,170000,40000,'wohnsiedlung-heidi-abel','One stage according to the jury report',''],
+  ['Schulanlage Leimbach',2022,12,210000,65000,'schulanlage-leimbach','One stage','']
+].map(([name,year,entries,awards,first,slug,procedure,note])=>({name,year,entries,awards,first,slug,procedure,note}));
+const byId=id=>document.getElementById(id);
+const franc=value=>'CHF '+new Intl.NumberFormat('en-CH',{maximumFractionDigits:0}).format(value);
+const selected=byId('choose'), projects=byId('project-list');let current=0;
+function numberIn(id){
+  const el=byId(id), n=el.valueAsNumber;
+  return Number.isFinite(n) && el.validity.valid ? n : null;
+}
+function calculate(){
+  const hours=numberIn('hours'), rate=numberIn('rate'), external=numberIn('external');
+  const valid=[hours,rate,external].every(n=>n!==null);
+  const cost=valid ? hours*rate+external : null;
+  const average=cases[current].awards/cases[current].entries;
+  byId('cost').textContent=valid ? franc(cost) : 'Pending';
+  byId('difference-label').textContent=valid && cost<average ? 'Award average above cost' : 'Cost above award average';
+  byId('difference').textContent=valid ? franc(Math.abs(cost-average)) : 'Pending';
+  byId('calculation').textContent=valid ? hours.toLocaleString('en-CH')+' team hours × CHF '+rate.toLocaleString('en-CH')+'/h + '+franc(external)+' external costs.' : 'Enter a valid non-negative value in each budget field.';
+  const chance=numberIn('chance'), margin=numberIn('margin');
+  if(!valid || chance===null){
+    byId('contract').textContent='Enter a win probability and a valid bid budget to see the break-even net margin.';
+    return;
+  }
+  if(chance===0){
+    byId('contract').textContent=cost===0 ? 'The bid costs CHF 0 and breaks even.' : 'At a 0% chance, the commission cannot cover the bid cost of '+franc(cost)+'.';
+    return;
+  }
+  const probability=chance/100;
+  let result='Break-even net commission margin of '+franc(cost/probability)+'.';
+  if(margin!==null){
+    const balance=probability*margin-cost;
+    result+=' Your scenario gives a '+(balance<0?'shortfall of ':'surplus of ')+franc(Math.abs(balance))+'.';
+  }else if(byId('margin').value!==''){
+    result+=' Enter a valid non-negative net commission margin to test your scenario.';
+  }
+  byId('contract').textContent=result;
+}
+function openCase(index){
+  current=index;selected.value=String(index);const c=cases[index];
+  Array.from(projects.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+  byId('case-name').textContent=c.name;
+  byId('case-meta').textContent='City of Zurich · '+c.year+' · '+c.procedure;
+  byId('entries').textContent=c.entries;
+  byId('awards').textContent=franc(c.awards);
+  byId('per-entry').textContent=franc(c.awards/c.entries);
+  byId('case-note').textContent='First prize of '+franc(c.first)+'. '+c.note;
+  const reportPages=['12, 15','7, 17, 20, 22','12, 15','16, 19','12, 18','7, 14, 17','12, 15'];
+  byId('report').textContent='Jury report, pp. '+reportPages[index]+' ↗';
+  byId('report').href='https://www.stadt-zuerich.ch/de/aktuell/publikationen/'+c.year+'/jurybericht-'+c.slug+'.html';
+  calculate();
+}
+cases.forEach((c,i)=>{
+  const btn=document.createElement('button'), title=document.createElement('span'), year=document.createElement('small');
+  btn.type='button';btn.className='project';title.textContent=c.name;year.textContent=c.year;
+  btn.append(title,year);btn.addEventListener('click',()=>openCase(i));projects.append(btn);
+  const option=document.createElement('option');option.value=String(i);option.textContent=c.name+' ('+c.year+')';selected.add(option);
+});
+selected.addEventListener('change',()=>openCase(Number(selected.value)));
+document.querySelectorAll('input[type=number]').forEach(el=>el.addEventListener('input',calculate));
+byId('reset').addEventListener('click',()=>{byId('hours').value='400';byId('rate').value='60';byId('external').value='0';byId('chance').value='';byId('margin').value='';calculate()});
+const themeKey='yhla-ui-theme';
+function theme(value){document.documentElement.dataset.theme=value;byId('theme').setAttribute('aria-pressed',String(value==='dark'))}
+let startTheme=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+try{const existing=localStorage.getItem(themeKey);if(['dark','light'].includes(existing))startTheme=existing}catch(error){}
+theme(startTheme);
+byId('theme').addEventListener('click',()=>{const value=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(value);try{localStorage.setItem(themeKey,value)}catch(error){}});
+openCase(0);
+</script>
+</body></html>
