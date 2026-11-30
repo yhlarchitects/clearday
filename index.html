@@ -250,6 +250,11 @@ details.ev pre{margin:6px 0 0;padding:10px;background:var(--box);font:12px/1.5 i
 .viz[data-s="4"] .msg li{opacity:1;transform:none}
 .msg .lg{display:flex;gap:8px;margin-top:16px}
 .msg .lg span{font-size:12px;border:1px solid var(--ink);border-radius:999px;padding:3px 10px}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.team>div{border-top:1px solid var(--ink);padding-top:14px}
+.team b{display:block;font-size:clamp(24px,2.2vw,34px);line-height:1.1;font-weight:400;letter-spacing:-.015em}
+.team p{margin:8px 0 0;color:var(--grey)}
+@media (max-width:560px){.team{grid-template-columns:1fr}}
 .sfoot{grid-column:3/13;display:flex;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:20px;margin-top:24px}
 .sfoot p{margin:0;font-size:clamp(20px,1.9vw,28px);line-height:1.2;flex:1 1 16em}
 @media (max-width:860px){
@@ -511,7 +516,18 @@ details.ev pre{margin:6px 0 0;padding:10px;background:var(--box);font:12px/1.5 i
   </div>
 </section>
 
-<footer><span>ClearDay, Basel. Offer check prototype, November 2026.</span><span>Sample offers are invented.</span></footer>
+<section class="sec" id="team">
+  <div class="no">08</div>
+  <div class="hd"><h2>Who builds it</h2><p class="lead">Two architects. Reading contractors' offers line by line is part of our work. ClearDay hands that reading to the people who pay for the renovation.</p></div>
+  <div class="bd">
+    <div class="team">
+      <div><b>Yeonho Lee</b><p>Architect, Basel</p></div>
+      <div><b>Paweł Bejm</b><p>Architect, ETH Zurich. Works in Geneva</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>ClearDay, Basel and Geneva. Offer check prototype, November 2026.</span><span>Sample offers are invented.</span></footer>
 </main>
 
 <div class="toast" id="toast" data-yhla-floating-surface role="status" aria-live="polite"></div>
