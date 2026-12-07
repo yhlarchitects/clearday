@@ -28,12 +28,19 @@
       <h1>EntryPrice</h1>
       <p class="lede">Estimate your office’s cost of entering an architecture competition. Compare Zurich jury awards and study published Swiss design contracts.</p>
     </div>
-    <figure class="hero-figure">
-      <picture>
-        <source type="image/webp" srcset="./img/hero-960.webp 960w, ./img/hero-1600.webp 1600w, ./img/hero-2400.webp 2400w" sizes="(min-width: 1280px) 1180px, 92vw">
-        <img src="./img/hero-1600.jpg" srcset="./img/hero-960.jpg 960w, ./img/hero-1600.jpg 1600w, ./img/hero-2400.jpg 2400w" sizes="(min-width: 1280px) 1180px, 92vw" width="2400" height="1340" alt="" fetchpriority="high">
-      </picture>
-    </figure>
+    <div class="hero-stage">
+      <figure class="hero-figure">
+        <picture>
+          <source type="image/webp" srcset="./img/hero-960.webp 960w, ./img/hero-1600.webp 1600w, ./img/hero-2400.webp 2400w" sizes="(min-width: 1280px) 1180px, 92vw">
+          <img src="./img/hero-1600.jpg" srcset="./img/hero-960.jpg 960w, ./img/hero-1600.jpg 1600w, ./img/hero-2400.jpg 2400w" sizes="(min-width: 1280px) 1180px, 92vw" width="2400" height="1340" alt="" fetchpriority="high">
+        </picture>
+      </figure>
+      <div class="float-stack" aria-hidden="true">
+        <div class="float-card fc-1"><span>Estimated bid cost</span><strong data-mirror="cost"></strong></div>
+        <div class="float-card fc-2"><span>Awards per submitted entry</span><strong data-mirror="per-entry"></strong></div>
+        <div class="float-card fc-3"><span>Submitted entries</span><strong data-mirror="entries"></strong></div>
+      </div>
+    </div>
   </div>
 
   <main>
@@ -59,6 +66,7 @@
           <p id="availability" hidden>The design contract records could not be loaded.</p>
         </aside>
 
+        <div class="case-wrap">
         <article id="card" class="card case" tabindex="-1" aria-labelledby="case-name">
           <div class="case-heading"><p id="case-meta" class="secondary"></p><h3 id="case-name">Betreuungsgebäude Auhofstrasse 28</h3></div>
           <dl class="ledger">
@@ -74,6 +82,7 @@
           <p id="case-note" class="secondary note"></p>
           <div class="sources"><a id="report" href="https://www.stadt-zuerich.ch/de/aktuell/publikationen/2026/jurybericht-betreuungsgebaeude-auhofstrasse-28.html" target="_blank" rel="noopener">Jury report</a><a id="entries-source" hidden target="_blank" rel="noopener">Submission count</a></div>
         </article>
+        </div>
       </div>
     </section>
 
