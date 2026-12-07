@@ -5,57 +5,105 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fbfbfd">
   <title>EntryPrice | Competition cost calculator</title>
   <meta name="description" content="Estimate your office’s cost of entering an architecture competition. Compare Zurich jury awards and study published Swiss design contracts.">
   <link rel="stylesheet" href="./entryprice.css">
   <script defer src="./contracts.js"></script>
   <script defer src="./calculator.js"></script>
+  <script defer src="./reveal.js"></script>
 </head>
 <body>
   <a class="skip" href="#card">Skip to selected competition</a>
-  <header class="masthead"><h1>EntryPrice</h1><p>Architecture competition calculator</p></header>
-  <div class="workspace">
-    <aside aria-label="Competition directory">
-      <h2 class="directory-title">Competition records</h2>
-      <div class="switch" role="group" aria-label="Record type">
-        <button type="button" id="show-awards" aria-pressed="true">Jury awards</button>
-        <button type="button" id="show-contracts" aria-pressed="false">Design contracts</button>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="wordmark">EntryPrice</span>
+      <a class="pill" href="#budget">Your bid budget</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Architecture competition calculator</p>
+      <h1>EntryPrice</h1>
+      <p class="lede">Estimate your office’s cost of entering an architecture competition. Compare Zurich jury awards and study published Swiss design contracts.</p>
+    </div>
+    <figure class="hero-figure">
+      <picture>
+        <source type="image/webp" srcset="./img/hero-960.webp 960w, ./img/hero-1600.webp 1600w, ./img/hero-2400.webp 2400w" sizes="(min-width: 1280px) 1180px, 92vw">
+        <img src="./img/hero-1600.jpg" srcset="./img/hero-960.jpg 960w, ./img/hero-1600.jpg 1600w, ./img/hero-2400.jpg 2400w" sizes="(min-width: 1280px) 1180px, 92vw" width="2400" height="1340" alt="" fetchpriority="high">
+      </picture>
+    </figure>
+  </div>
+
+  <main>
+    <section class="chapter records" aria-labelledby="records-title">
+      <div class="chapter-head reveal">
+        <h2 id="records-title" class="chapter-title">Competition records</h2>
       </div>
-      <div id="project-list" class="project-list" role="group" aria-label="Select competition"></div>
-      <label class="mobile-select" for="choose">Competition<select id="choose"></select></label>
-      <p id="availability" hidden>The design contract records could not be loaded.</p>
-    </aside>
-    <main id="card" tabindex="-1">
-      <section aria-labelledby="case-name">
-        <div class="case-heading"><p id="case-meta" class="secondary"></p><h2 id="case-name">Betreuungsgebäude Auhofstrasse 28</h2></div>
-        <dl class="ledger">
-          <div><dt id="entries-label">Submitted entries</dt><dd id="entries"></dd></div>
-          <div><dt id="amount-label">Ranked prizes and purchases</dt><dd id="amount"></dd></div>
-          <div><dt id="unit-label">Awards per submitted entry</dt><dd id="per-entry"></dd></div>
-        </dl>
-        <dl class="context" id="contract-details" hidden>
-          <div><dt>Service scope</dt><dd id="scope"></dd></div>
-          <div><dt>Tax basis</dt><dd id="tax"></dd></div>
-          <div><dt>Awarded team</dt><dd id="team"></dd></div>
-        </dl>
-        <p id="case-note" class="secondary note"></p>
-        <div class="sources"><a id="report" href="https://www.stadt-zuerich.ch/de/aktuell/publikationen/2026/jurybericht-betreuungsgebaeude-auhofstrasse-28.html" target="_blank" rel="noopener">Jury report</a><a id="entries-source" hidden target="_blank" rel="noopener">Submission count</a></div>
-      </section>
-      <section aria-labelledby="budget-title">
-        <div class="section-heading"><h2 id="budget-title">Your bid budget</h2><button class="text-button" type="button" id="reset">Reset example</button></div>
-        <p class="secondary">Enter the time and costs your office would commit to this competition.</p>
-        <div class="fields">
-          <label for="hours">Team hours<input type="number" id="hours" min="0" max="1000000" step="any" value="400" inputmode="decimal"></label>
-          <label for="rate">Internal cost (CHF/h)<input type="number" id="rate" min="0" max="1000000" step="any" value="60" inputmode="decimal"></label>
-          <label for="external">External costs (CHF)<input type="number" id="external" min="0" max="100000000" step="any" value="0" inputmode="decimal"></label>
+      <figure class="band reveal">
+        <picture>
+          <source type="image/webp" srcset="./img/jury-960.webp 960w, ./img/jury-1600.webp 1600w, ./img/jury-2400.webp 2400w" sizes="(min-width: 1280px) 1180px, 92vw">
+          <img src="./img/jury-1600.jpg" srcset="./img/jury-960.jpg 960w, ./img/jury-1600.jpg 1600w, ./img/jury-2400.jpg 2400w" sizes="(min-width: 1280px) 1180px, 92vw" width="2400" height="1340" alt="" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+
+      <div class="workspace reveal">
+        <aside class="directory" aria-label="Competition directory">
+          <div class="switch" role="group" aria-label="Record type">
+            <button type="button" id="show-awards" aria-pressed="true">Jury awards</button>
+            <button type="button" id="show-contracts" aria-pressed="false">Design contracts</button>
+          </div>
+          <div id="project-list" class="project-list" role="group" aria-label="Select competition"></div>
+          <label class="mobile-select" for="choose">Competition<select id="choose"></select></label>
+          <p id="availability" hidden>The design contract records could not be loaded.</p>
+        </aside>
+
+        <article id="card" class="card case" tabindex="-1" aria-labelledby="case-name">
+          <div class="case-heading"><p id="case-meta" class="secondary"></p><h3 id="case-name">Betreuungsgebäude Auhofstrasse 28</h3></div>
+          <dl class="ledger">
+            <div><dt id="entries-label">Submitted entries</dt><dd id="entries"></dd></div>
+            <div><dt id="amount-label">Ranked prizes and purchases</dt><dd id="amount"></dd></div>
+            <div class="ledger-key"><dt id="unit-label">Awards per submitted entry</dt><dd id="per-entry"></dd></div>
+          </dl>
+          <dl class="context" id="contract-details" hidden>
+            <div><dt>Service scope</dt><dd id="scope"></dd></div>
+            <div><dt>Tax basis</dt><dd id="tax"></dd></div>
+            <div><dt>Awarded team</dt><dd id="team"></dd></div>
+          </dl>
+          <p id="case-note" class="secondary note"></p>
+          <div class="sources"><a id="report" href="https://www.stadt-zuerich.ch/de/aktuell/publikationen/2026/jurybericht-betreuungsgebaeude-auhofstrasse-28.html" target="_blank" rel="noopener">Jury report</a><a id="entries-source" hidden target="_blank" rel="noopener">Submission count</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter budget" id="budget" aria-labelledby="budget-title">
+      <div class="budget-grid">
+        <figure class="budget-figure reveal">
+          <picture>
+            <source type="image/webp" srcset="./img/desk-960.webp 960w, ./img/desk-1600.webp 1600w" sizes="(min-width: 1000px) 560px, 92vw">
+            <img src="./img/desk-1600.jpg" srcset="./img/desk-960.jpg 960w, ./img/desk-1600.jpg 1600w" sizes="(min-width: 1000px) 560px, 92vw" width="1600" height="1600" alt="" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="card budget-card reveal">
+          <div class="section-heading"><h2 id="budget-title" class="chapter-title">Your bid budget</h2><button class="text-button" type="button" id="reset">Reset example</button></div>
+          <p class="secondary">Enter the time and costs your office would commit to this competition.</p>
+          <div class="fields">
+            <label for="hours">Team hours<input type="number" id="hours" min="0" max="1000000" step="any" value="400" inputmode="decimal"></label>
+            <label for="rate">Internal cost (CHF/h)<input type="number" id="rate" min="0" max="1000000" step="any" value="60" inputmode="decimal"></label>
+            <label for="external">External costs (CHF)<input type="number" id="external" min="0" max="100000000" step="any" value="0" inputmode="decimal"></label>
+          </div>
+          <div class="results" aria-live="polite" aria-atomic="true">
+            <div class="cost-result"><span>Estimated bid cost</span><output id="cost" for="hours rate external"></output></div>
+            <div id="difference-row" class="difference"><span id="difference-label"></span><output id="difference" for="hours rate external"></output></div>
+            <p class="secondary note" id="calculation"></p>
+          </div>
         </div>
-        <div class="results" aria-live="polite" aria-atomic="true">
-          <div class="cost-result"><span>Estimated bid cost</span><output id="cost" for="hours rate external"></output></div>
-          <div id="difference-row"><span id="difference-label"></span><output id="difference" for="hours rate external"></output></div>
-          <p class="secondary note" id="calculation"></p>
-        </div>
-      </section>
-      <section class="disclosure">
+      </div>
+    </section>
+
+    <section class="chapter more" aria-label="Scenario and method">
+      <div class="disclosure card reveal">
         <details><summary>Test a follow-on commission</summary>
           <p class="secondary">Enter your chance of winning and the margin you expect to keep after delivering the work. Prizes and stage allowances are excluded.</p>
           <div class="fields scenario-fields">
@@ -64,17 +112,17 @@
           </div>
           <output id="contract" for="hours rate external chance margin" aria-live="polite"></output>
         </details>
-      </section>
-      <section class="disclosure">
+      </div>
+      <div class="disclosure card reveal">
         <details><summary>Sources and calculation method</summary>
           <p>Each Zurich jury report gives the sum of ranked prizes and purchases. Dividing this sum by first-stage submissions gives a historical average. Only selected teams received awards. Follow-on fees for these Zurich cases remain unverified.</p>
           <p>Each design contract links the published award value to the competition’s submission count. The fee covers future professional services. The figure per submission is a comparison across projects. Service scope, tax treatment and team size affect it.</p>
           <p>In Seoul, published design fees per submission at the 75th percentile were 6.3 times the 25th percentile across 201 competitions. The selected Swiss contracts are a smaller sample with different service and tax bases.</p>
           <p>Bid cost equals hours times internal hourly cost plus external expenses. In the optional scenario, break-even net margin equals bid cost divided by win probability. Expected balance equals probability times net margin less bid cost. Calculations use unrounded inputs and display whole francs.</p>
         </details>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
   <noscript>Enable JavaScript to browse records and calculate your office’s bid cost.</noscript>
 </body>
 </html>
