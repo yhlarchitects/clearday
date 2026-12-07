@@ -340,11 +340,7 @@ footer{color:var(--grey);padding:22px 0 40px;border-top:1px solid var(--line);di
   .tot{grid-template-columns:1fr}
 }
 @media (max-width:420px){.nl.rsT{display:none}}
-@media (prefers-reduced-motion:reduce){
-  #intro .ph,#intro .shade,#intro .ov,#intro .cue i:after{animation:none}
-  #intro .shade{opacity:0}#intro .ph{transform:none}#intro .ov{opacity:1}
-  .pane,.mt tr,.msg li,.bx,.stx .st,.rv,.tile img{transition:none}
-  .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html:not(.fm) #intro .ph,html:not(.fm) #intro .shade,html:not(.fm) #intro .ov,html:not(.fm) #intro .cue i:after{animation:none}html:not(.fm) #intro .shade{opacity:0}html:not(.fm) #intro .ph{transform:none}html:not(.fm) #intro .ov{opacity:1}html:not(.fm) .pane,html:not(.fm) .mt tr,html:not(.fm) .msg li,html:not(.fm) .bx,html:not(.fm) .stx .st,html:not(.fm) .rv,html:not(.fm) .tile img{transition:none}html:not(.fm) .rv{opacity:1;transform:none}
 }
 @media print{
   .bar,.run,.qa,.qbar,.hero,#inputSec,#ctxSec,.filters,footer,#how,#team,details.ev summary,#intro,.why,#story{display:none!important}
@@ -353,6 +349,35 @@ footer{color:var(--grey);padding:22px 0 40px;border-top:1px solid var(--line);di
   .card,.tot .c,.order,.tw,#finds,.qs .c,.sign div{box-shadow:none!important;border:1px solid #ddd}
   .sec{padding:24px 0}
 }
+
+/* motion v5b: floating device, 3D card stack, staggered results */
+.drop .ph{perspective:1400px;overflow:hidden}
+.phone{position:absolute;left:50%;top:50%;width:min(46%,230px);aspect-ratio:9/18.5;margin:0;transform:translate(-50%,-50%) rotateY(-16deg) rotateX(6deg) rotateZ(2deg);border-radius:34px;background:#1d1d1f;padding:7px;box-shadow:0 2px 0 1px #3a3a3c inset,0 40px 70px -10px rgba(40,30,20,.45),0 12px 24px rgba(40,30,20,.2);animation:phFloat 7s ease-in-out infinite;will-change:transform}
+.phone .scr{position:relative;height:100%;border-radius:28px;background:#fbfbfd;overflow:hidden;padding:34px 12px 12px;display:flex;flex-direction:column;gap:6px;color:#1d1d1f}
+.phone .isl{position:absolute;top:9px;left:50%;width:34%;height:16px;border-radius:10px;background:#1d1d1f;transform:translateX(-50%)}
+.phone .ph1{margin:0;font-size:11px;font-weight:600;color:#86868b}.phone .ph2{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.phone .rw{display:flex;align-items:center;gap:7px;font-size:10.5px;background:#fff;border-radius:11px;padding:8px 8px;box-shadow:0 1px 3px rgba(0,0,0,.08);opacity:0;transform:translateY(14px) scale(.96);animation:rwIn 6s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:calc(var(--i)*.28s + .4s)}
+.phone .rw em{margin-left:auto;font-style:normal;font-weight:700;color:var(--accent);font-size:10px}
+.phone .rw .dot{width:8px;height:8px;flex:none}
+.phone .pb{margin-top:auto;height:5px;border-radius:3px;background:#e8e8ed;overflow:hidden}
+.phone .pb i{display:block;height:100%;width:100%;background:var(--act);transform-origin:left;transform:scaleX(0);animation:pbar 6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes phFloat{0%,100%{transform:translate(-50%,-50%) rotateY(-16deg) rotateX(6deg) rotateZ(2deg)}50%{transform:translate(-50%,-53%) rotateY(-8deg) rotateX(3deg) rotateZ(0deg)}}
+@keyframes rwIn{0%{opacity:0;transform:translateY(14px) scale(.96)}10%,78%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(-8px) scale(.98)}}
+@keyframes pbar{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.viz{perspective:1600px}
+.pane{transform:translateY(26px) rotateX(10deg) scale(.97);transform-origin:50% 100%}
+.docs{perspective:1100px;transform-style:preserve-3d}
+.viz[data-s="1"] .doc{animation:deck 6s ease-in-out infinite}
+.viz[data-s="1"] .doc:nth-child(2){animation-delay:-2s}.viz[data-s="1"] .doc:nth-child(3){animation-delay:-4s}
+@keyframes deck{0%,100%{transform:rotateY(14deg) rotateX(4deg) translateZ(0)}50%{transform:rotateY(-10deg) rotateX(-2deg) translateZ(40px) translateY(-8px)}}
+#out.go .tot .c,#out.go .order li,#out.go .qs .c,#out.go .find,#out.go .sign div{animation:riseIn .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0)*70ms)}
+#out.go .meter i{transform-origin:left;animation:grow 1.3s cubic-bezier(.3,.7,.2,1) both;animation-delay:.35s}
+#out.go .verdict{animation:riseIn 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(40px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@media (max-width:860px){.phone{width:min(40%,170px)}}
+@media (prefers-reduced-motion:reduce){html:not(.fm) .phone,html:not(.fm) .phone .rw,html:not(.fm) .phone .pb i,html:not(.fm) .viz[data-s="1"] .doc,html:not(.fm) #out.go *{animation:none!important}html:not(.fm) .phone .rw{opacity:1;transform:none}html:not(.fm) .phone .pb i{transform:none}html:not(.fm) .pane{transform:none}}
+@media print{.phone{display:none}}
 </style>
 </head>
 <body>
@@ -482,7 +507,13 @@ footer{color:var(--grey);padding:22px 0 40px;border-top:1px solid var(--line);di
     <p class="lead">Upload your contractors' offers. ClearDay sorts every line into 18 building trades, shows what is missing, counted twice or likely to come back as an extra, and tells you what to ask each contractor.</p>
   </div>
   <div class="drop" id="drop">
-    <div class="ph"><img src="img/apple/paper.jpg" alt="Three blank sheets of paper and a pencil on a pale oak table in soft daylight." loading="lazy" decoding="async"></div>
+    <div class="ph"><img src="img/apple/paper.jpg" alt="Three blank sheets of paper and a pencil on a pale oak table in soft daylight." loading="lazy" decoding="async">
+      <div class="phone" aria-hidden="true"><div class="scr"><div class="isl"></div><p class="ph1">Offer A</p><p class="ph2">Beispiel Bau AG</p>
+        <div class="rw" style="--i:0"><span class="dot x"></span>Scaffolding<em>CHF 4'200</em></div>
+        <div class="rw" style="--i:1"><span class="dot x"></span>Disposal<em>CHF 690</em></div>
+        <div class="rw" style="--i:2"><span class="dot"></span>Tiling and sealing</div>
+        <div class="rw" style="--i:3"><span class="dot x"></span>Final cleaning</div>
+        <div class="pb"><i></i></div></div></div></div>
     <div class="dz">
       <p class="dt">Drop offer files here</p>
       <p class="dm">PDF, Excel or CSV. One file per contractor, up to three. The offers are read in this browser and nothing is sent to a server.</p>
@@ -608,7 +639,7 @@ footer{color:var(--grey);padding:22px 0 40px;border-top:1px solid var(--line);di
 
 <script>
 (function(){
-  var root=document.documentElement,KEY="yhla-ui-theme";
+  var root=document.documentElement,KEY="yhla-ui-theme";if(/motion/.test(location.search))root.classList.add("fm");
   var saved=localStorage.getItem(KEY);
   root.dataset.theme=saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
   document.querySelector(".js-theme").onclick=function(){root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem(KEY,root.dataset.theme)};
@@ -1001,7 +1032,7 @@ async function heroFiles(list){
 })();
 (function(){var I=document.getElementById("intro");if(!I)return;
   var st=I.querySelector(".stage"),wh=I.querySelector(".white"),cl=I.querySelector(".claim"),ci=cl.firstElementChild,ov=I.querySelector(".ov"),last=scrollY,dir=1,t=0,raf=0,
-      rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+      rm=window.matchMedia&&(matchMedia("(prefers-reduced-motion: reduce)").matches&&!/motion/.test(location.search));
   function H(){return st.offsetHeight||innerHeight}
   function paint(){raf=0;var p=Math.min(1,Math.max(0,scrollY/H())),k=Math.min(1,Math.max(0,(p-.28)/.5));
     wh.style.opacity=Math.min(1,p*1.18).toFixed(3);cl.style.opacity=k.toFixed(3);
@@ -1034,9 +1065,15 @@ function run(quiet){
   var bad=offers.filter(function(o){return o.items.length<2});
   if(bad.length){$("#runMsg").textContent="No priced lines found in offer "+bad.map(function(o){return o.lt}).join(", ")+".";return}
   $("#runMsg").textContent="";
-  LAST={offers:offers,F:analyse(offers,CTX)};if(!quiet)FILTER="all";render();
+  LAST={offers:offers,F:analyse(offers,CTX)};if(!quiet)FILTER="all";render();animOut();
   $("#out").hidden=false;showNav(true);if(!quiet)$("#out").scrollIntoView({behavior:"smooth",block:"start"});
 }
+function animOut(){var o=$("#out");if(window.matchMedia&&(matchMedia("(prefers-reduced-motion: reduce)").matches&&!/motion/.test(location.search)))return;
+  o.classList.remove("go");void o.offsetWidth;
+  [".tot .c",".order li",".qs .c",".find",".sign div"].forEach(function(q){[].forEach.call(o.querySelectorAll(q),function(e,i){e.style.setProperty("--k",Math.min(i,12))})});
+  o.classList.add("go");
+  [].forEach.call(o.querySelectorAll(".tot .big"),function(el){var fin=el.textContent,m=fin.match(/^(CHF )(-?)([\d']+)$/);if(!m)return;var to=+m[3].replace(/'/g,""),t0=0;
+    function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=k<1?m[1]+m[2]+fmt(to*e):fin;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)})}
 function gapList(o){var g=o.gaps.map(function(k){return T[k].en.toLowerCase()});if(!g.length)return "nothing";return g.length===1?g[0]:g.slice(0,-1).join(", ")+" and "+g[g.length-1]}
 var RANK={red:0,yellow:1,purple:2};
 function questionsFor(F,oi){var seen={};return F.filter(function(f){return f.o===oi}).sort(function(a,b){return RANK[a.c]-RANK[b.c]||b.amt-a.amt}).filter(function(f){if(seen[f.q[0]])return false;seen[f.q[0]]=1;return true})}
@@ -1115,7 +1152,7 @@ window.ClearDay={parseOffer:parseOffer,analyse:analyse,samples:SAMPLES,csvText:c
 if(location.hash==="#sample"){$("#sample").onclick();setTimeout(function(){$("#out").scrollIntoView()},50)}
 })();
 (function(){if(!("IntersectionObserver" in window))return;
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(window.matchMedia&&(matchMedia("(prefers-reduced-motion: reduce)").matches&&!/motion/.test(location.search)))return;
   var els=[].slice.call(document.querySelectorAll(".sec>.hd,.story>.cap,.story>h2,.why .body,.bento>*,.drop,.ctx>.fs,.slots>.slot,.run,.how>div,.faq,.team>*,.sfoot,.sign>div,.verdict"));
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
   els.forEach(function(el){var sib=[].indexOf.call(el.parentNode.children,el);if(el.parentNode.matches(".bento,.ctx,.slots,.how,.team,.sign"))el.style.setProperty("--d",(sib*.08).toFixed(2)+"s");el.classList.add("rv");io.observe(el)});
