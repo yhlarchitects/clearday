@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-page="clearday-offer-check">
-<!-- ClearDay offer check, test address /next/ (2026-12-12): Ledger layout. Analysis logic and finding wording copied unchanged from root v5. -->
-<!-- forma-web: skip the Ledger tokens (paper, ink, one red, system grotesque, hairline 12-column grid) come from the ClearDay design brief, not WORKSPACE -->
+<!-- ClearDay offer check, test address /next/ (2026-12-12): Ledger layout, pass 2 (sections as objects). Analysis logic and finding wording copied unchanged from root v5. -->
+<!-- forma-web: skip the Ledger tokens (paper, ink, one red, system grotesque, 12-column grid) come from the ClearDay design brief, not WORKSPACE -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,19 +9,23 @@
 <meta name="theme-color" content="#FBFAF7">
 <title>ClearDay - check contractor offers before you sign</title>
 <meta name="description" content="Check one contractor offer, or put two or three side by side. ClearDay sorts every line into trades and shows what is missing, what is counted twice, which prices stand out, what may come back as an extra, and what to ask each contractor.">
-<script>(function(){try{var s=localStorage.getItem("yhla-ui-theme");document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{var s=localStorage.getItem("yhla-ui-theme");d.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})();</script>
 <style>
-/* Hallmark · posture: restrained · hero: ledge · nav: one hairline bar with the name, four links and a theme switch · footer: one line, place and date · job: compare contractor offers line by line · copy: verbatim analysis wording from root v5 */
+/* Hallmark · posture: restrained · hero: ledge, headline and actions left, the sample sheet right as a paper object · nav: one hairline bar with the name, four links and a theme switch · footer: one line, place and date · job: compare contractor offers line by line · copy: verbatim analysis wording from root v5 · sections: each its own composition (poster figure on an ink slab, four-panel sequence, tool panel, drop zones, two-column questions, signed note) */
 /* Hallmark · dismissed 29 · the sticky bar veil follows the owner's house rule that every overlay uses a translucent blurred backdrop */
 :root{
-  --paper:#FBFAF7;--ink:#1A1A1A;--grey:#6B6862;--rule:#DAD7D0;--faint:#F1EFEA;--red:#D0021B;--hatch:rgba(208,2,27,.32);--on-ink:#FBFAF7;--veil:rgba(251,250,247,.9);
+  --paper:#FBFAF7;--ink:#1A1A1A;--grey:#6B6862;--rule:#DAD7D0;--faint:#F1EFEA;--panel:#FFFEFB;--red:#D0021B;--hatch:rgba(208,2,27,.32);--on-ink:#FBFAF7;--veil:rgba(251,250,247,.9);
+  --slab:#1A1A1A;--on-slab:#FBFAF7;--slab-grey:#A9A59C;--slab-rule:#3A3935;--slab-red:#FF4F5E;--slab-hatch:rgba(255,79,94,.55);
+  --sheet-shadow:0 0 0 1px rgba(26,26,26,.07),0 24px 48px -28px rgba(26,26,26,.38),0 2px 6px -2px rgba(26,26,26,.10);
+  --dash:#9D998F;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --space-0:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;
-  --fs-s:13px;--fs-m:15px;--fs-b:16px;--fs-l:19px;--fs-h2:26px;--fs-h1:44px;
-  --ctl:48px;--ctl-s:44px;--gut:var(--space-6);--dur:250ms;
+  --space-0:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;
+  --fs-s:13px;--fs-m:15px;--fs-b:16px;--fs-l:19px;--fs-h3:26px;--fs-h2:40px;--fs-st:34px;--fs-h1:58px;--fs-fig:clamp(96px,17vw,232px);
+  --ctl:48px;--ctl-s:44px;--gut:var(--space-6);--dur:250ms;--rv:700ms;
   color-scheme:light;
 }
-[data-theme=dark]{--paper:#141412;--ink:#ECE9E2;--grey:#9D998F;--rule:#36342F;--faint:#1D1C19;--red:#FF4F5E;--hatch:rgba(255,79,94,.38);--on-ink:#141412;--veil:rgba(20,20,18,.88);color-scheme:dark}
+[data-theme=dark]{--paper:#141412;--ink:#ECE9E2;--grey:#9D998F;--rule:#36342F;--faint:#1B1A17;--panel:#201F1C;--red:#FF4F5E;--hatch:rgba(255,79,94,.38);--on-ink:#141412;--veil:rgba(20,20,18,.88);
+  --slab:#0C0C0B;--slab-rule:#2E2D29;--sheet-shadow:0 0 0 1px rgba(236,233,226,.10),0 24px 48px -24px rgba(0,0,0,.8);--dash:#6B6862;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
 html{scroll-behavior:smooth;scroll-padding-top:var(--space-9);-webkit-text-size-adjust:100%}
@@ -34,15 +38,19 @@ h1,h2,h3{margin:0;font-weight:600;text-wrap:balance;overflow-wrap:break-word;min
 p{margin:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .muted{color:var(--grey)}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
 .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-5)}
+.band{width:100%}
+.band.faint{background:var(--faint);color:var(--ink)}
+.band.slab{background:var(--slab);color:var(--on-slab)}
 
 /* bar */
 .bar{position:sticky;top:0;z-index:5;background:var(--veil);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
 .bar .in{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:var(--space-4)}
 .brand{font-weight:600;font-size:var(--fs-l);text-decoration:none}
 .acts{display:flex;align-items:center;gap:var(--space-1)}
-.nl{display:inline-flex;align-items:center;min-height:var(--ctl-s);padding:0 var(--space-2);font-size:var(--fs-m);text-decoration:none;color:var(--grey)}
+.nl{display:inline-flex;align-items:center;min-height:var(--ctl-s);padding:0 var(--space-2);font-size:var(--fs-m);text-decoration:none;color:var(--grey);white-space:nowrap}
 .nl:hover,.nl.on{color:var(--ink);text-decoration:underline}
 .icon{display:inline-grid;place-items:center;width:var(--ctl-s);height:var(--ctl-s);border:0;background:none;color:var(--ink);cursor:pointer;border-radius:2px}
 .icon:active{transform:translateY(1px)}
@@ -58,35 +66,142 @@ p{margin:0}
 .btn.pri:hover,.pill.primary:hover{opacity:.86}
 .btn:active,.pill:active,.tl:active{transform:translateY(1px)}
 .btn:disabled,.pill:disabled{background:var(--faint);border-color:var(--rule);color:var(--grey);cursor:not-allowed}
+label.pill:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .tl{display:inline-flex;align-items:center;min-height:var(--ctl-s);padding:0;border:0;background:none;color:var(--ink);font:400 var(--fs-m)/1.3 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
 .tl:disabled{background:transparent;color:var(--grey);border-color:var(--rule);cursor:not-allowed}
 
+/* reveal: visible without script, hidden only under .js and only when motion is welcome */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(var(--space-5));transition:opacity var(--rv) cubic-bezier(.2,.7,.2,1),transform var(--rv) cubic-bezier(.2,.7,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
+}
+
 /* hero */
-.hero{padding-top:var(--space-7);padding-bottom:var(--space-7);row-gap:var(--space-6);align-items:start}
-.hero .txt{grid-column:1/span 5;display:flex;flex-direction:column;gap:var(--space-4)}
-.hero h1{font-size:var(--fs-h1);line-height:1.08;letter-spacing:-.015em;max-width:15ch}
-.priv{font-size:var(--fs-l);line-height:1.4;max-width:30ch}
-.da{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
-.dm{font-size:var(--fs-m);max-width:40ch}
+.hero{padding-top:var(--space-8);padding-bottom:var(--space-9);row-gap:var(--space-6);align-items:center}
+.hero .txt{grid-column:1/span 6;display:flex;flex-direction:column;gap:var(--space-5)}
+.hero h1{font-size:var(--fs-h1);line-height:1.03;letter-spacing:-.025em;max-width:13ch}
+.priv{font-size:var(--fs-l);line-height:1.45;max-width:34ch}
+.da{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.dm{font-size:var(--fs-m);max-width:44ch}
 .dmsg{font-size:var(--fs-m)}
 .dmsg:empty{display:none}
 .hero.drag{outline:1px dashed var(--ink);outline-offset:-1px}
-.xt{grid-column:6/span 7;margin:0;border-top:1px solid var(--ink)}
-.xt figcaption{font-size:var(--fs-s);margin-top:var(--space-3);max-width:60ch}
+.xt{grid-column:7/span 6;margin:0;position:relative}
+.sheet{background:var(--panel);border-radius:2px;box-shadow:var(--sheet-shadow);padding:var(--space-5) var(--space-5) var(--space-4)}
+.sheet .sh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);padding-bottom:var(--space-3);margin-bottom:var(--space-1);border-bottom:1px solid var(--ink);font-size:var(--fs-s);color:var(--grey)}
+.sheet .sh b{color:var(--ink);font-size:var(--fs-m)}
+.sheet .mx td.gap .chip,.sheet .mx td.gap .est{background:var(--panel)}
+.xt figcaption{font-size:var(--fs-s);margin-top:var(--space-4);max-width:58ch;padding:0 var(--space-1)}
 
-/* sections */
-.sec{padding-top:var(--space-7);padding-bottom:var(--space-7);border-top:1px solid var(--rule);row-gap:var(--space-5)}
-.sec>.hd{grid-column:1/span 4;display:flex;flex-direction:column;gap:var(--space-3)}
-.sec>.bd{grid-column:5/span 8;min-width:0}
-.sec h2{font-size:var(--fs-h2);line-height:1.18;letter-spacing:-.01em;max-width:22ch}
+/* section shells */
+.blk{padding-top:var(--space-10);padding-bottom:var(--space-10)}
+.blk.tight{padding-top:var(--space-9);padding-bottom:var(--space-9)}
+.blk h2{font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.02em}
 .lead{color:var(--grey);max-width:60ch}
-.body{font-size:var(--fs-l);line-height:1.5;max-width:58ch}
-.sub{font-size:var(--fs-l);font-weight:600;margin-bottom:var(--space-3)}
+.body{font-size:var(--fs-l);line-height:1.55;max-width:58ch}
 
-/* static steps */
-.steps{list-style:none;margin:var(--space-5) 0 0;padding:0;border-top:1px solid var(--ink)}
-.steps li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,7fr);gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
-.steps p{color:var(--grey)}
+/* problem: one figure as a poster */
+.why{row-gap:var(--space-7);align-items:end}
+.why .fig{grid-column:1/span 7;min-width:0}
+.why .n{display:block;font-size:var(--fs-fig);line-height:.86;font-weight:600;letter-spacing:-.045em;color:var(--slab-red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.why .n small{font-size:.22em;letter-spacing:0;font-weight:600;margin-left:var(--space-2);vertical-align:top;line-height:1.6}
+.why .cap{display:block;font-size:var(--fs-st);line-height:1.15;letter-spacing:-.015em;font-weight:600;margin-top:var(--space-5);max-width:20ch}
+.why .cap span{display:block;font-size:var(--fs-l);font-weight:400;letter-spacing:0;color:var(--slab-grey);margin-top:var(--space-2);line-height:1.45}
+.why .arg{grid-column:8/span 5;display:flex;flex-direction:column;gap:var(--space-5)}
+.why h2{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
+.why .body{color:var(--slab-grey);font-size:var(--fs-b);line-height:1.6}
+.bars{display:grid;gap:var(--space-3);margin:var(--space-2) 0 0;padding-top:var(--space-4);border-top:1px solid var(--slab-rule)}
+.bars dt{font-size:var(--fs-s);color:var(--slab-grey);display:flex;justify-content:space-between}
+.bars dt b{color:var(--on-slab);font-variant-numeric:tabular-nums}
+.bars dd{margin:0;height:14px;display:flex}
+.bars i{display:block;height:100%;background:var(--on-slab)}
+.bars i.x{background-image:repeating-linear-gradient(135deg,var(--slab-hatch) 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px var(--slab-red);transform-origin:left;transition:transform 900ms 300ms cubic-bezier(.2,.7,.2,1)}
+.js .rv:not(.in) .bars i.x{transform:scaleX(0)}
+.bars p{font-size:var(--fs-s);color:var(--slab-grey);margin-top:var(--space-1)}
+
+/* how it works: four panels in a sequence */
+.st-hd{row-gap:var(--space-4);align-items:end;margin-bottom:var(--space-7)}
+.st-hd h2{grid-column:1/span 6}
+.st-hd .lead{grid-column:8/span 5}
+.seq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);counter-reset:none}
+.seq li{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:2px;min-width:0}
+.seq li:nth-child(2){margin-top:var(--space-5)}
+.seq li:nth-child(3){margin-top:var(--space-7)}
+.seq li:nth-child(4){margin-top:calc(var(--space-7) + var(--space-5))}
+.seq .ill{height:176px;display:grid;place-items:center;padding:var(--space-4);border-bottom:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.seq .tx{padding:var(--space-5) var(--space-5) var(--space-6);display:flex;flex-direction:column;gap:var(--space-2)}
+.seq h3{font-size:var(--fs-h3);line-height:1.1;letter-spacing:-.01em}
+.seq p{color:var(--grey);font-size:var(--fs-m);line-height:1.55}
+/* minis */
+.mi{width:100%;max-width:230px;font-size:var(--fs-s);line-height:1.3;font-variant-numeric:tabular-nums}
+.mi-pdf{background:var(--panel);border:1px solid var(--rule);padding:var(--space-2) var(--space-3);display:grid;gap:var(--space-1);position:relative}
+.mi-pdf>span{display:block;height:6px;background:var(--rule);border-radius:1px}
+.mi-pdf>span:nth-child(1){width:55%}.mi-pdf>span:nth-child(2){width:80%}.mi-pdf>span:nth-child(4){width:70%}
+.mi-pdf .ln{height:auto;background:none;display:flex;justify-content:space-between;gap:var(--space-2);padding:var(--space-1) 0;color:var(--ink);white-space:nowrap;position:relative}
+.mi-pdf .ln::after{content:"";position:absolute;inset:0 calc(-1 * var(--space-1));background:var(--ink);opacity:.07;transform-origin:left;transition:transform 900ms 200ms cubic-bezier(.2,.7,.2,1)}
+.js .rv:not(.in) .mi-pdf .ln::after{transform:scaleX(0)}
+.mi-sort{display:grid;gap:var(--space-2);justify-items:start}
+.mi-sort .ln{color:var(--grey);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid var(--ink);border-radius:999px;padding:var(--space-1) var(--space-3);color:var(--ink);background:var(--panel);font-weight:600;transition:transform 600ms 250ms cubic-bezier(.2,.7,.2,1),opacity 600ms 250ms}
+.tag i{font-style:normal;font-weight:400;color:var(--grey)}
+.js .rv:not(.in) .tag{opacity:0;transform:translateX(calc(-1 * var(--space-4)))}
+.mi-cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.mi-cmp div{padding:var(--space-2) var(--space-1);text-align:right;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:var(--space-1)}
+.mi-cmp div:first-child{border-left:0}
+.mi-cmp b{font-size:var(--fs-m)}
+.mi-cmp .gap{background-image:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px)}
+.mi-cmp .gap span{background:var(--paper);align-self:end;padding:0 var(--space-0)}
+.mi-cmp .gap .r{color:var(--red);font-weight:600}
+.mi-cmp .gap .e{transition:opacity 600ms 500ms}
+.js .rv:not(.in) .mi-cmp .gap .e{opacity:0}
+.mi-cmp+.mc{font-size:var(--fs-s);color:var(--grey);margin-top:var(--space-2)}
+.mi-ask{display:grid;gap:var(--space-2);justify-items:start}
+.bub{position:relative;background:var(--ink);color:var(--on-ink);border-radius:2px;padding:var(--space-2) var(--space-3);max-width:210px;transition:transform 600ms 250ms cubic-bezier(.2,.7,.2,1),opacity 600ms 250ms}
+.bub::after{content:"";position:absolute;left:var(--space-4);bottom:calc(-1 * var(--space-1));width:10px;height:10px;background:var(--ink);transform:rotate(45deg)}
+.bub+.bub{background:var(--panel);color:var(--ink);border:1px solid var(--rule);justify-self:end;transition-delay:550ms}
+.bub+.bub::after{display:none}
+.js .rv:not(.in) .bub{opacity:0;transform:translateY(var(--space-2))}
+
+/* about the project: a tool panel */
+.ctxw{row-gap:var(--space-6);align-items:start}
+.ctxw .hd{grid-column:1/span 4;display:flex;flex-direction:column;gap:var(--space-4)}
+.tool{grid-column:6/span 7;background:var(--panel);border:1px solid var(--rule);border-radius:2px}
+.tool .th{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-5);border-bottom:1px solid var(--rule);font-size:var(--fs-s);color:var(--grey)}
+.tool .th b{color:var(--ink);font-size:var(--fs-m)}
+.ctx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-5);padding:var(--space-6) var(--space-5)}
+.fs{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.fs>span{font-size:var(--fs-m);font-weight:600}
+.seg{display:inline-flex;flex-wrap:wrap;align-self:start}
+.seg .pill{border-color:var(--ink);border-radius:0}
+.seg .pill:first-child{border-radius:2px 0 0 2px}
+.seg .pill:last-child{border-radius:0 2px 2px 0}
+.seg .pill+.pill{margin-left:-1px}
+.ctxmsg{padding:0 var(--space-5) var(--space-5);font-size:var(--fs-m)}
+.ctxmsg:empty{display:none}
+
+/* the offers: three drop zones */
+.in-hd{row-gap:var(--space-4);margin-bottom:var(--space-7);align-items:end}
+.in-hd h2{grid-column:1/span 5}
+.in-hd .lead{grid-column:6/span 7}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
+.slot{display:flex;flex-direction:column;gap:var(--space-3);min-width:0;border:1.5px dashed var(--dash);border-radius:2px;padding:var(--space-5);background:var(--paper);transition:border-color var(--dur),background-color var(--dur)}
+.slot.drag{border-color:var(--ink);border-style:solid;background:var(--faint)}
+.slot:has(textarea:not(:placeholder-shown)){border-style:solid;border-color:var(--ink);background:var(--panel)}
+.slot .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3)}
+.slot .lt{font-size:96px;line-height:.82;font-weight:600;letter-spacing:-.04em;color:var(--dash);transition:color var(--dur)}
+.slot:has(textarea:not(:placeholder-shown)) .lt{color:var(--ink)}
+.slot .fi{width:34px;height:42px;color:var(--grey);flex:none}
+.slot .dz{font-size:var(--fs-m);color:var(--grey)}
+.slot input[type=text],.slot textarea{width:100%;font:400 var(--fs-m)/1.4 var(--font);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:2px;padding:var(--space-2) var(--space-3)}
+.slot input[type=text]{min-height:var(--ctl-s)}
+.slot textarea{min-height:140px;resize:vertical;font-size:var(--fs-s);margin-top:var(--space-2)}
+.slot input:focus-visible,.slot textarea:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.slot .row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.slot .row .pill:first-child{border-color:var(--ink)}
+.paste summary{cursor:pointer;list-style:none;min-height:var(--ctl-s);display:flex;align-items:center;font-size:var(--fs-m);color:var(--grey);text-decoration:underline;text-underline-offset:3px}
+.paste summary::-webkit-details-marker{display:none}
+.slot .st{font-size:var(--fs-s);color:var(--grey);min-height:1.3em}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--ink)}
 
 /* ledger table */
 .tw{width:100%}
@@ -132,24 +247,11 @@ p{margin:0}
 .chip.yellow,.chip.green{color:var(--ink)}
 .chip.purple{color:var(--grey);font-weight:400}
 
-/* context and inputs */
-.ctx{border-top:1px solid var(--ink)}
-.fs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:var(--space-4);align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
-.seg{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.ctxmsg{margin-top:var(--space-3);font-size:var(--fs-m)}
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);border-top:1px solid var(--ink);padding-top:var(--space-4)}
-.slot{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
-.slot.drag{outline:1px dashed var(--ink);outline-offset:var(--space-1)}
-.slot .lt{font-size:var(--fs-l);font-weight:600}
-.slot input[type=text],.slot textarea{width:100%;font:400 var(--fs-b)/1.4 var(--font);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:var(--space-2) var(--space-3)}
-.slot input[type=text]{min-height:var(--ctl-s)}
-.slot textarea{min-height:160px;resize:vertical;font-size:var(--fs-s)}
-.slot input:focus-visible,.slot textarea:focus-visible{outline:2px solid var(--ink);outline-offset:0}
-.slot .row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.slot .st{font-size:var(--fs-s);color:var(--grey);min-height:1.3em}
-.run{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-top:var(--space-5)}
-
-/* results */
+/* results (shown after a check) */
+.sec{padding-top:var(--space-8);padding-bottom:var(--space-8);border-top:1px solid var(--rule);row-gap:var(--space-5)}
+.sec>.hd{grid-column:1/span 4;display:flex;flex-direction:column;gap:var(--space-3)}
+.sec>.bd{grid-column:5/span 8;min-width:0}
+.sec h2{font-size:var(--fs-h3);line-height:1.18;letter-spacing:-.01em;max-width:22ch}
 .verdict{font-size:var(--fs-l);line-height:1.45;max-width:58ch}
 .tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));column-gap:var(--space-5);margin-top:var(--space-5);border-top:1px solid var(--ink)}
 .tot .c{padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
@@ -182,32 +284,79 @@ p{margin:0}
 .qbar{display:flex;flex-wrap:wrap;gap:var(--space-5);margin-top:var(--space-4)}
 .contact{margin-top:var(--space-6);padding-top:var(--space-3);border-top:1px solid var(--ink);font-size:var(--fs-m)}
 
-/* details */
-.how{border-top:1px solid var(--ink)}
-.how div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,7fr);gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
-.how p{color:var(--grey)}
-.faq{margin-top:var(--space-6);border-top:1px solid var(--ink)}
-.faq details{border-bottom:1px solid var(--rule)}
-.faq summary{cursor:pointer;min-height:var(--ctl);display:flex;align-items:center;font-weight:600}
-.faq p{color:var(--grey);padding-bottom:var(--space-3);max-width:62ch}
-.who{border-top:1px solid var(--ink);padding-top:var(--space-3);margin-top:var(--space-5)}
+/* details and questions: two columns of collapsible panels */
+.faqw .hd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-5);margin-bottom:var(--space-7)}
+.faqw .hd h2{grid-column:1/span 7}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-5);align-items:start}
+.cols h3{font-size:var(--fs-l);margin-bottom:var(--space-4)}
+.qa-l{display:grid;gap:var(--space-2)}
+.qa-l details{background:var(--panel);border:1px solid var(--rule);border-radius:2px}
+.qa-l summary{cursor:pointer;list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-5);font-weight:600;font-size:var(--fs-b)}
+.qa-l summary::-webkit-details-marker{display:none}
+.qa-l summary .pm{position:relative;flex:none;width:14px;height:14px}
+.qa-l summary .pm::before,.qa-l summary .pm::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--ink);transition:transform var(--dur) ease-out}
+.qa-l summary .pm::after{transform:rotate(90deg)}
+.qa-l details[open] summary .pm::after{transform:rotate(0deg)}
+.qa-l details[open]{border-color:var(--ink)}
+.qa-l details p{color:var(--grey);padding:0 var(--space-5) var(--space-5);max-width:62ch}
+
+/* who builds it: a signed note */
+.who-w{row-gap:var(--space-6)}
+.who-w h2{grid-column:1/span 3;font-size:var(--fs-l);line-height:1.4;padding-top:var(--space-2)}
+.who-w .note{grid-column:4/span 8;display:flex;flex-direction:column;gap:var(--space-6)}
+.note blockquote{margin:0;font-size:var(--fs-st);line-height:1.25;letter-spacing:-.015em;font-weight:500;max-width:28ch;text-wrap:pretty}
+.sig{display:flex;align-items:baseline;gap:var(--space-3);flex-wrap:wrap}
+.sig b{font-size:var(--fs-h3);letter-spacing:-.01em}
+
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-3);padding-top:var(--space-4);padding-bottom:var(--space-6);border-top:1px solid var(--rule);font-size:var(--fs-s);color:var(--grey)}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(var(--space-5) + env(safe-area-inset-bottom));z-index:9;max-width:min(92%,520px);padding:var(--space-3) var(--space-4);background:var(--ink);color:var(--on-ink);border-radius:2px;font-size:var(--fs-m);transform:translate(-50%,200%);opacity:0;transition:transform var(--dur) ease-out,opacity var(--dur) ease-out}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
+@media (max-width:1180px){
+  :root{--fs-h1:50px}
+}
 @media (max-width:1023px){
+  :root{--fs-h1:46px;--fs-h2:34px;--fs-st:30px}
   .hero .txt,.xt{grid-column:1/-1}
-  .hero h1{max-width:20ch}
+  .hero h1{max-width:18ch}
   .sec>.hd,.sec>.bd{grid-column:1/-1}
+  .why .fig,.why .arg{grid-column:1/-1}
+  .st-hd h2,.st-hd .lead,.in-hd h2,.in-hd .lead,.ctxw .hd,.tool,.faqw .hd h2,.who-w h2,.who-w .note{grid-column:1/-1}
+  .seq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seq li:nth-child(n){margin-top:0}
+  .slots{grid-template-columns:minmax(0,1fr)}
+  .slot{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--space-5);align-items:start}
+  .slot .sh{grid-row:1/span 5;flex-direction:column;align-items:flex-start}
 }
 @media (max-width:760px){
-  :root{--gut:var(--space-4);--fs-h1:34px;--fs-h2:23px}
+  :root{--gut:var(--space-4);--fs-h1:31px;--fs-h2:30px;--fs-st:24px;--fs-h3:22px}
   .wide{display:none}
-  .hero{padding-top:var(--space-5);padding-bottom:var(--space-6);row-gap:var(--space-5)}
-  .slots{grid-template-columns:minmax(0,1fr)}
-  .fs,.steps li,.how div{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}
+  .hero{padding-top:var(--space-4);padding-bottom:var(--space-8);row-gap:var(--space-3);grid-template-columns:minmax(0,1fr)}
+  .sheet .sh{display:none}
+  .hero .txt{display:contents}
+  .hero h1{order:1}
+  .hero .priv{order:2}
+  .hero .da{order:3}
+  .hero .xt{order:4;margin-top:var(--space-2)}
+  .hero .dm{order:5}
+  .hero .dmsg{order:6}
+  .sheet{padding:var(--space-3) var(--space-3) var(--space-2)}
+  .sheet .sh{padding-bottom:var(--space-2)}
+  .blk{padding-top:var(--space-8);padding-bottom:var(--space-8)}
+  .blk.tight{padding-top:var(--space-8);padding-bottom:var(--space-8)}
+  .why .cap{margin-top:var(--space-4)}
+  .seq{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+  .seq .ill{height:168px}
+  .ctx{grid-template-columns:minmax(0,1fr);padding:var(--space-5) var(--space-4);gap:var(--space-5)}
+  .tool .th{padding:var(--space-3) var(--space-4)}
+  .slot{display:flex;align-items:stretch;padding:var(--space-4)}
+  .slot .sh{flex-direction:row;align-items:flex-start;justify-content:space-between}
+  .slot .lt{font-size:72px}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .qa-l summary{padding:var(--space-3) var(--space-4)}
+  .qa-l details p{padding:0 var(--space-4) var(--space-4)}
   .order li,.find{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"chip lt" "txt txt" "amt amt";row-gap:var(--space-1)}
   .order li>span:nth-child(1),.find>span:nth-child(1){grid-area:chip}
   .order li>span:nth-child(2),.find>span:nth-child(2){grid-area:lt;text-align:right}
@@ -228,6 +377,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space
   .priv{font-size:var(--fs-b)}
   .da .btn{flex:1 1 140px;padding:0 var(--space-3)}
   .nl{padding:0 var(--space-1)}
+  .xt figcaption{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -265,36 +415,63 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space
     <p class="muted dmsg" id="dropMsg" role="status"></p>
   </div>
   <figure class="xt">
-    <div class="tw still"><table class="mx" id="xt"><thead><tr><th scope="col">Trade</th><th scope="col" class="num"><span class="lt">A</span><span class="on">Beispiel Bau AG</span><span class="ms">4 missing</span><span class="ms">6'105</span></th><th scope="col" class="num"><span class="lt">B</span><span class="on">Muster Renovationen GmbH</span><span class="ok">Nothing missing</span></th><th scope="col" class="num"><span class="lt">C</span><span class="on">Probe &amp; Partner AG</span><span class="ok">Nothing missing</span></th></tr></thead><tbody><tr><th scope="row">Scaffolding<span class="de">Gerüst</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>4'200</span></td><td class="num">3'360</td><td class="num">5'040</td></tr><tr><th scope="row">Disposal<span class="de">Entsorgung</span></th><td class="num gap"><span class="chip red">Left to you</span><span class="est"><span class="ab">about </span>690</span></td><td class="num">690</td><td class="num"><span class="de">in another line</span></td></tr><tr><th scope="row">Plaster and drywall<span class="de">Gipserarbeiten</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>800</span></td><td class="num">760</td><td class="num">840</td></tr><tr><th scope="row">Final cleaning<span class="de">Bauendreinigung</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>415</span></td><td class="num">380</td><td class="num">450</td></tr><tr class="sum q"><th scope="row">As quoted</th><td class="num"><span class="v">18'150</span></td><td class="num"><span class="v">26'546</span></td><td class="num"><span class="v">28'598</span></td></tr><tr class="sum l"><th scope="row">Like for like</th><td class="num"><span class="v">24'255</span></td><td class="num"><span class="v">26'546</span></td><td class="num"><span class="v">28'598</span></td></tr></tbody></table></div>
-    <p class="key" id="xkey"><span><b>A</b> Beispiel Bau AG</span><span><b>B</b> Muster Renovationen GmbH</span><span><b>C</b> Probe &amp; Partner AG</span></p>
+    <div class="sheet">
+      <div class="sh"><b>Bathroom and facade, three offers</b><span>net CHF</span></div>
+      <div class="tw still"><table class="mx" id="xt"><thead><tr><th scope="col">Trade</th><th scope="col" class="num"><span class="lt">A</span><span class="on">Beispiel Bau AG</span><span class="ms">4 missing</span><span class="ms">6'105</span></th><th scope="col" class="num"><span class="lt">B</span><span class="on">Muster Renovationen GmbH</span><span class="ok">Nothing missing</span></th><th scope="col" class="num"><span class="lt">C</span><span class="on">Probe &amp; Partner AG</span><span class="ok">Nothing missing</span></th></tr></thead><tbody><tr><th scope="row">Scaffolding<span class="de">Gerüst</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>4'200</span></td><td class="num">3'360</td><td class="num">5'040</td></tr><tr><th scope="row">Disposal<span class="de">Entsorgung</span></th><td class="num gap"><span class="chip red">Left to you</span><span class="est"><span class="ab">about </span>690</span></td><td class="num">690</td><td class="num"><span class="de">in another line</span></td></tr><tr><th scope="row">Plaster and drywall<span class="de">Gipserarbeiten</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>800</span></td><td class="num">760</td><td class="num">840</td></tr><tr><th scope="row">Final cleaning<span class="de">Bauendreinigung</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>415</span></td><td class="num">380</td><td class="num">450</td></tr><tr class="sum q"><th scope="row">As quoted</th><td class="num"><span class="v">18'150</span></td><td class="num"><span class="v">26'546</span></td><td class="num"><span class="v">28'598</span></td></tr><tr class="sum l"><th scope="row">Like for like</th><td class="num"><span class="v">24'255</span></td><td class="num"><span class="v">26'546</span></td><td class="num"><span class="v">28'598</span></td></tr></tbody></table></div>
+      <p class="key" id="xkey"><span><b>A</b> Beispiel Bau AG</span><span><b>B</b> Muster Renovationen GmbH</span><span><b>C</b> Probe &amp; Partner AG</span></p>
+    </div>
     <figcaption class="muted">Three sample offers for one bathroom and a facade repaint, net CHF. A hatched cell is work the offer leaves out, with what the other offers charge for it.</figcaption>
   </figure>
 </section>
 
-<section class="sec wrap g12" id="why">
-  <div class="hd"><h2>Three offers for the same bathroom never describe the same job.</h2></div>
-  <div class="bd"><p class="body">Each contractor writes the offer in their own words and leaves different work out. Scaffolding, disposal or final cleaning missing from one offer comes back later as an extra. Comparing the totals compares different jobs.</p></div>
-</section>
-
-<section class="sec wrap g12" id="steps">
-  <div class="hd"><h2>From three offers to one table.</h2></div>
-  <div class="bd">
-    <p class="lead">Upload your contractors' offers. ClearDay sorts every line into 18 building trades, shows what is missing, counted twice or likely to come back as an extra, and tells you what to ask each contractor.</p>
-    <ol class="steps">
-      <li><b>Read</b><p>Drop in the offers as PDF, Excel or CSV. They are read in your browser. Nothing leaves your computer.</p></li>
-      <li><b>Sort</b><p>Every line is placed in one of 18 building trades, so the tiling in one offer sits next to the tiling in the others.</p></li>
-      <li><b>Compare</b><p>Work that one offer leaves out is priced at what the others charge for it. Now the totals compare the same job.</p></li>
-      <li><b>Ask</b><p>For each contractor you get the questions to settle before you sign, in German and English, ready to send.</p></li>
-    </ol>
+<div class="band slab">
+<section class="blk wrap g12 why rv" id="why" aria-labelledby="whyH">
+  <p class="fig"><span class="n">6'105<small>CHF</small></span><span class="cap">of work missing from offer A.<span>Scaffolding, disposal, plastering and final cleaning, priced at what offers B and C charge for them.</span></span></p>
+  <div class="arg">
+    <h2 id="whyH">Three offers for the same bathroom never describe the same job.</h2>
+    <p class="body">Each contractor writes the offer in their own words and leaves different work out. Scaffolding, disposal or final cleaning missing from one offer comes back later as an extra. Comparing the totals compares different jobs.</p>
+    <dl class="bars" aria-label="Offer A, as quoted and like for like, a chart of the sample figures">
+      <dt>As quoted <b>18'150</b></dt><dd><i style="width:74.8%"></i></dd>
+      <dt>Like for like <b>24'255</b></dt><dd><i style="width:74.8%"></i><i class="x" style="width:25.2%"></i></dd>
+    </dl>
+    <p class="body" style="font-size:var(--fs-s)">Offer A is still the lowest, but its lead over offer B shrinks from 8'396 to 2'291.</p>
   </div>
 </section>
+</div>
 
-<section class="sec wrap g12" id="ctxSec">
-  <div class="hd">
-    <h2>About the project</h2>
+<section class="blk wrap" id="steps" aria-labelledby="stH">
+  <div class="g12 st-hd rv">
+    <h2 id="stH">From three offers to one table.</h2>
+    <p class="lead">Upload your contractors' offers. ClearDay sorts every line into 18 building trades, shows what is missing, counted twice or likely to come back as an extra, and tells you what to ask each contractor.</p>
+  </div>
+  <ol class="seq">
+    <li class="rv">
+      <div class="ill" aria-hidden="true"><div class="mi mi-pdf"><span></span><span></span><div class="ln"><span>2.01 Abbruch Wandplatten</span><span>672.00</span></div><span></span></div></div>
+      <div class="tx"><h3>Read</h3><p>Drop in the offers as PDF, Excel or CSV. They are read in your browser. Nothing leaves your computer.</p></div>
+    </li>
+    <li class="rv">
+      <div class="ill" aria-hidden="true"><div class="mi mi-sort"><span class="ln">Abbruch Wandplatten Bad</span><span class="tag">Demolition <i>Abbruch</i></span></div></div>
+      <div class="tx"><h3>Sort</h3><p>Every line is placed in one of 18 building trades, so the tiling in one offer sits next to the tiling in the others.</p></div>
+    </li>
+    <li class="rv">
+      <div class="ill" aria-hidden="true"><div class="mi"><div class="mi-cmp"><div class="gap"><span>A</span><span class="r">Not priced</span><span class="e">about 4'200</span></div><div><span>B</span><b>3'360</b></div><div><span>C</span><b>5'040</b></div></div><p class="mc">Scaffolding</p></div></div>
+      <div class="tx"><h3>Compare</h3><p>Work that one offer leaves out is priced at what the others charge for it. Now the totals compare the same job.</p></div>
+    </li>
+    <li class="rv">
+      <div class="ill" aria-hidden="true"><div class="mi mi-ask"><span class="bub">Ist das Fassadengerüst in Ihrer Offerte enthalten?</span><span class="bub">Is the scaffolding included?</span></div></div>
+      <div class="tx"><h3>Ask</h3><p>For each contractor you get the questions to settle before you sign, in German and English, ready to send.</p></div>
+    </li>
+  </ol>
+</section>
+
+<div class="band faint">
+<section class="blk tight wrap g12 ctxw" id="ctxSec" aria-labelledby="ctxH">
+  <div class="hd rv">
+    <h2 id="ctxH">About the project</h2>
     <p class="lead">Optional. Four answers let ClearDay look for work that every offer may have left out, such as an asbestos check in an older building or carrying rubble down the stairs. Leave a question open if you are not sure.</p>
   </div>
-  <div class="bd">
+  <div class="tool rv">
+    <div class="th"><b>Project</b><span>Tap again to leave a question open</span></div>
     <div class="ctx">
       <div class="fs"><span>Building</span><div class="seg" data-k="bld"><button class="pill" type="button" data-v="flat" aria-pressed="false">Flat in a block</button><button class="pill" type="button" data-v="house" aria-pressed="false">House</button></div></div>
       <div class="fs"><span>Built</span><div class="seg" data-k="age"><button class="pill" type="button" data-v="old" aria-pressed="false">Before 1990</button><button class="pill" type="button" data-v="new" aria-pressed="false">1990 or later</button></div></div>
@@ -304,20 +481,19 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space
     <p class="muted ctxmsg" id="ctxMsg"></p>
   </div>
 </section>
+</div>
 
-<section class="sec wrap g12" id="inputSec">
-  <div class="hd">
-    <h2>The offers</h2>
+<section class="blk wrap" id="inputSec" aria-labelledby="inH">
+  <div class="g12 in-hd rv">
+    <h2 id="inH">The offers</h2>
     <p class="lead">Each box is one contractor, and one offer is enough to start. Upload up to five PDF, Excel or CSV files per contractor, drop them on a box, or paste the text. To try it now, load three sample offers for a bathroom renovation and a facade repaint. The same samples as files, to test the upload: PDF <a href="../samples/offer-a.pdf">A</a>, <a href="../samples/offer-b.pdf">B</a>, <a href="../samples/offer-c.pdf">C</a>, Excel <a href="../samples/offer-b.xlsx">B</a>, CSV <a href="../samples/offer-c.csv">C</a>.</p>
   </div>
-  <div class="bd">
-    <div class="slots" id="slots"></div>
-    <div class="run">
-      <button class="pill primary" type="button" id="check">Check offers</button>
-      <button class="pill" type="button" id="sample">Load sample offers</button>
-      <button class="pill ghost" type="button" id="clear">Clear</button>
-      <span class="muted" id="runMsg"></span>
-    </div>
+  <div class="slots rv" id="slots"></div>
+  <div class="run">
+    <button class="btn pri" type="button" id="check">Check offers</button>
+    <button class="btn" type="button" id="sample">Load sample offers</button>
+    <button class="pill ghost" type="button" id="clear">Clear</button>
+    <span class="muted" id="runMsg"></span>
   </div>
 </section>
 
@@ -375,29 +551,37 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space
 </section>
 </div>
 
-<section class="sec wrap g12" id="how">
-  <div class="hd"><h2>The details</h2></div>
-  <div class="bd">
-    <div class="how">
-      <div><b>Read</b><p>Text is taken from each PDF page and split into lines: position, description, quantity, unit, unit price, total.</p></div>
-      <div><b>Sort</b><p>Each line is placed in one of 18 trades by its German wording, from Baustelleneinrichtung to Bauendreinigung.</p></div>
-      <div><b>Compare</b><p>Trades are matched across offers. Gaps are priced at the median of the others, unit prices are set against the other offers, sums are recalculated. Your project answers add work that every offer may have left out.</p></div>
-      <div><b>Ask</b><p>Every finding becomes a plain question to the contractor, ready to send in German.</p></div>
+<div class="band faint">
+<section class="blk wrap faqw" id="how" aria-labelledby="howH">
+  <div class="hd rv"><h2 id="howH">The details</h2></div>
+  <div class="cols">
+    <div class="rv">
+      <h3>How the check works</h3>
+      <div class="qa-l">
+        <details open><summary>How are the offers read?<span class="pm" aria-hidden="true"></span></summary><p>Text is taken from each PDF page and split into lines: position, description, quantity, unit, unit price, total.</p></details>
+        <details><summary>How are the lines sorted?<span class="pm" aria-hidden="true"></span></summary><p>Each line is placed in one of 18 trades by its German wording, from Baustelleneinrichtung to Bauendreinigung.</p></details>
+        <details><summary>How are the offers compared?<span class="pm" aria-hidden="true"></span></summary><p>Trades are matched across offers. Gaps are priced at the median of the others, unit prices are set against the other offers, sums are recalculated. Your project answers add work that every offer may have left out.</p></details>
+        <details><summary>Where do the questions come from?<span class="pm" aria-hidden="true"></span></summary><p>Every finding becomes a plain question to the contractor, ready to send in German.</p></details>
+      </div>
     </div>
-    <div class="faq">
-      <details><summary>Does ClearDay say whether a price is fair?</summary><p>It sets each price against the other offers you add. It holds no price list of its own, so with one offer it checks content, wording and sums, not the price level.</p></details>
-      <details><summary>Where do my offers go?</summary><p>Nowhere. They are read in this browser and are gone when you close the tab, so you do not need to black out names or addresses first.</p></details>
-      <details><summary>Which files work?</summary><p>PDF with a text layer, Excel (.xlsx), CSV and plain text, up to five files per contractor. A scanned PDF or a photo has no text yet: paste the text instead.</p></details>
-      <details><summary>One offer or three?</summary><p>One offer is checked for missing work, wording that can come back as an extra, lump sums and arithmetic. Two or three are also compared trade by trade and price by price.</p></details>
+    <div class="rv">
+      <h3>Before you start</h3>
+      <div class="qa-l">
+        <details open><summary>Does ClearDay say whether a price is fair?<span class="pm" aria-hidden="true"></span></summary><p>It sets each price against the other offers you add. It holds no price list of its own, so with one offer it checks content, wording and sums, not the price level.</p></details>
+        <details><summary>Where do my offers go?<span class="pm" aria-hidden="true"></span></summary><p>Nowhere. They are read in this browser and are gone when you close the tab, so you do not need to black out names or addresses first.</p></details>
+        <details><summary>Which files work?<span class="pm" aria-hidden="true"></span></summary><p>PDF with a text layer, Excel (.xlsx), CSV and plain text, up to five files per contractor. A scanned PDF or a photo has no text yet: paste the text instead.</p></details>
+        <details><summary>One offer or three?<span class="pm" aria-hidden="true"></span></summary><p>One offer is checked for missing work, wording that can come back as an extra, lump sums and arithmetic. Two or three are also compared trade by trade and price by price.</p></details>
+      </div>
     </div>
   </div>
 </section>
+</div>
 
-<section class="sec wrap g12" id="team">
-  <div class="hd"><h2>Who builds it</h2></div>
-  <div class="bd">
-    <p class="body">An architect in Basel. Reading contractors' offers line by line is part of the work. ClearDay hands that reading to the people who pay for the renovation.</p>
-    <div class="who"><b>Yeonho Lee</b><p class="muted">Architect, Basel</p></div>
+<section class="blk wrap g12 who-w rv" id="team" aria-labelledby="teamH">
+  <h2 id="teamH">Who builds it</h2>
+  <div class="note">
+    <blockquote>An architect in Basel. Reading contractors' offers line by line is part of the work. ClearDay hands that reading to the people who pay for the renovation.</blockquote>
+    <p class="sig"><b>Yeonho Lee</b><span class="muted">Architect, Basel</span></p>
   </div>
 </section>
 </main>
@@ -405,7 +589,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space
 <div class="wrap"><footer><span>ClearDay, Basel. Offer check prototype, November 2026.</span><span>Sample offers are invented.</span></footer></div>
 
 <div class="toast" id="toast" data-yhla-floating-surface role="status" aria-live="polite"></div>
-
 <script>
 (function(){
   var root=document.documentElement,KEY="yhla-ui-theme";if(/motion/.test(location.search))root.classList.add("fm");
@@ -673,9 +856,11 @@ var LT=["A","B","C"];
 var slots=$("#slots");
 LT.forEach(function(l,i){
   var d=document.createElement("div");d.className="slot";d.dataset.i=i;
-  d.innerHTML='<div class="lt">'+l+'</div><input type="text" placeholder="Contractor name (read from the offer if empty)" aria-label="Contractor '+l+'">'+
-   '<div class="row"><label class="pill"><input type="file" multiple accept=".pdf,.xlsx,.csv,.tsv,.txt,application/pdf,text/plain,text/csv" hidden>Upload files</label><button class="pill ghost" type="button" data-x>Empty</button></div>'+
-   '<textarea spellcheck="false" placeholder="Or paste the offer text here. One line per position: description, quantity, unit, unit price, total." aria-label="Offer '+l+' text"></textarea><div class="st"></div>';
+  d.innerHTML='<div class="sh"><div class="lt" aria-hidden="true">'+l+'</div><svg class="fi" viewBox="0 0 34 42" aria-hidden="true"><path d="M1 1h22l10 10v30H1z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M23 1v10h10M8 20h18M8 26h18M8 32h11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>'+
+   '<p class="dz">Offer '+l+'. Drop PDF, Excel or CSV here.</p>'+
+   '<div class="row"><label class="pill"><input type="file" class="vh" multiple accept=".pdf,.xlsx,.csv,.tsv,.txt,application/pdf,text/plain,text/csv">Upload files</label><button class="pill ghost" type="button" data-x>Empty</button></div>'+
+   '<input type="text" placeholder="Contractor name (read from the offer if empty)" aria-label="Contractor '+l+'">'+
+   '<details class="paste"><summary>Or paste the text</summary><textarea spellcheck="false" placeholder="Or paste the offer text here. One line per position: description, quantity, unit, unit price, total." aria-label="Offer '+l+' text"></textarea></details><div class="st"></div>';
   slots.appendChild(d);
   var ta=$("textarea",d),st=$(".st",d),fi=$("input[type=file]",d);
   fi.onchange=async function(){if(fi.files.length)await readFiles(fi.files,d);fi.value=""};
@@ -905,6 +1090,7 @@ function setMode(m){MODE=m;$("#tw").classList.toggle("lfl",m==="l");
 window.ClearDay={parseOffer:parseOffer,analyse:analyse,samples:SAMPLES,csvText:csvText,xlsxText:xlsxText};
 if(location.hash==="#sample"){$("#sample").onclick();setTimeout(function(){$("#out").scrollIntoView()},50)}
 })();
+(function(){var els=[].slice.call(document.querySelectorAll(".rv"));function all(){els.forEach(function(e){e.classList.add("in")})}if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){all();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px",threshold:0.12});els.forEach(function(e){io.observe(e)});window.addEventListener("beforeprint",all)})();
 </script>
 <!-- Direction check: Unslop signs list by heydamir, CC BY 4.0, https://github.com/heydamir/unslop -->
 </body>
