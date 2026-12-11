@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en" data-page="clearday-offer-check">
+<!-- ClearDay offer check, test address /next/ (2026-12-12): Ledger layout. Analysis logic and finding wording copied unchanged from root v5. -->
+<!-- forma-web: skip the Ledger tokens (paper, ink, one red, system grotesque, hairline 12-column grid) come from the ClearDay design brief, not WORKSPACE -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBFAF7">
+<title>ClearDay - check contractor offers before you sign</title>
+<meta name="description" content="Check one contractor offer, or put two or three side by side. ClearDay sorts every line into trades and shows what is missing, what is counted twice, which prices stand out, what may come back as an extra, and what to ask each contractor.">
+<script>(function(){try{var s=localStorage.getItem("yhla-ui-theme");document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})();</script>
+<style>
+/* Hallmark · posture: restrained · hero: ledge · nav: one hairline bar with the name, four links and a theme switch · footer: one line, place and date · job: compare contractor offers line by line · copy: verbatim analysis wording from root v5 */
+/* Hallmark · dismissed 29 · the sticky bar veil follows the owner's house rule that every overlay uses a translucent blurred backdrop */
+:root{
+  --paper:#FBFAF7;--ink:#1A1A1A;--grey:#6B6862;--rule:#DAD7D0;--faint:#F1EFEA;--red:#D0021B;--hatch:rgba(208,2,27,.32);--on-ink:#FBFAF7;--veil:rgba(251,250,247,.9);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --space-0:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;
+  --fs-s:13px;--fs-m:15px;--fs-b:16px;--fs-l:19px;--fs-h2:26px;--fs-h1:44px;
+  --ctl:48px;--ctl-s:44px;--gut:var(--space-6);--dur:250ms;
+  color-scheme:light;
+}
+[data-theme=dark]{--paper:#141412;--ink:#ECE9E2;--grey:#9D998F;--rule:#36342F;--faint:#1D1C19;--red:#FF4F5E;--hatch:rgba(255,79,94,.38);--on-ink:#141412;--veil:rgba(20,20,18,.88);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:var(--space-9);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-b)/1.5 var(--font)}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+b,strong{font-weight:600}
+em{font-style:normal;font-weight:600}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.muted{color:var(--grey)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-5)}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--veil);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:var(--space-4)}
+.brand{font-weight:600;font-size:var(--fs-l);text-decoration:none}
+.acts{display:flex;align-items:center;gap:var(--space-1)}
+.nl{display:inline-flex;align-items:center;min-height:var(--ctl-s);padding:0 var(--space-2);font-size:var(--fs-m);text-decoration:none;color:var(--grey)}
+.nl:hover,.nl.on{color:var(--ink);text-decoration:underline}
+.icon{display:inline-grid;place-items:center;width:var(--ctl-s);height:var(--ctl-s);border:0;background:none;color:var(--ink);cursor:pointer;border-radius:2px}
+.icon:active{transform:translateY(1px)}
+
+/* controls */
+.btn,.pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);font:600 var(--fs-m)/1 var(--font);color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:2px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color var(--dur),color var(--dur),opacity var(--dur)}
+.btn{min-height:var(--ctl);padding:0 var(--space-5)}
+.pill{min-height:var(--ctl-s);padding:0 var(--space-4);font-weight:400;border-color:var(--rule)}
+.btn.pri,.pill.primary,.pill.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.pill.primary{font-weight:600}
+.pill.ghost{border-color:transparent;text-decoration:underline}
+.btn:hover,.pill:hover{border-color:var(--ink)}
+.btn.pri:hover,.pill.primary:hover{opacity:.86}
+.btn:active,.pill:active,.tl:active{transform:translateY(1px)}
+.btn:disabled,.pill:disabled{background:var(--faint);border-color:var(--rule);color:var(--grey);cursor:not-allowed}
+.tl{display:inline-flex;align-items:center;min-height:var(--ctl-s);padding:0;border:0;background:none;color:var(--ink);font:400 var(--fs-m)/1.3 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.tl:disabled{background:transparent;color:var(--grey);border-color:var(--rule);cursor:not-allowed}
+
+/* hero */
+.hero{padding-top:var(--space-7);padding-bottom:var(--space-7);row-gap:var(--space-6);align-items:start}
+.hero .txt{grid-column:1/span 5;display:flex;flex-direction:column;gap:var(--space-4)}
+.hero h1{font-size:var(--fs-h1);line-height:1.08;letter-spacing:-.015em;max-width:15ch}
+.priv{font-size:var(--fs-l);line-height:1.4;max-width:30ch}
+.da{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
+.dm{font-size:var(--fs-m);max-width:40ch}
+.dmsg{font-size:var(--fs-m)}
+.dmsg:empty{display:none}
+.hero.drag{outline:1px dashed var(--ink);outline-offset:-1px}
+.xt{grid-column:6/span 7;margin:0;border-top:1px solid var(--ink)}
+.xt figcaption{font-size:var(--fs-s);margin-top:var(--space-3);max-width:60ch}
+
+/* sections */
+.sec{padding-top:var(--space-7);padding-bottom:var(--space-7);border-top:1px solid var(--rule);row-gap:var(--space-5)}
+.sec>.hd{grid-column:1/span 4;display:flex;flex-direction:column;gap:var(--space-3)}
+.sec>.bd{grid-column:5/span 8;min-width:0}
+.sec h2{font-size:var(--fs-h2);line-height:1.18;letter-spacing:-.01em;max-width:22ch}
+.lead{color:var(--grey);max-width:60ch}
+.body{font-size:var(--fs-l);line-height:1.5;max-width:58ch}
+.sub{font-size:var(--fs-l);font-weight:600;margin-bottom:var(--space-3)}
+
+/* static steps */
+.steps{list-style:none;margin:var(--space-5) 0 0;padding:0;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,7fr);gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
+.steps p{color:var(--grey)}
+
+/* ledger table */
+.tw{width:100%}
+.mx{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-m)}
+.mx th,.mx td{padding:var(--space-3);border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;font-weight:400}
+.mx thead th{font-size:var(--fs-s);border-bottom:1px solid var(--ink);vertical-align:bottom}
+.mx thead th:first-child,.mx tbody th{width:34%}
+.mx tbody th{padding-left:0}
+.mx thead th:first-child{padding-left:0;color:var(--grey)}
+.mx .num{text-align:right;font-variant-numeric:tabular-nums}
+.mx thead th>span{display:block}
+.mx .lt{font-size:var(--fs-l);font-weight:600;line-height:1.2}
+.mx .on{color:var(--grey);overflow-wrap:break-word}
+.mx .ms{color:var(--red);font-weight:600}
+.mx .ms+.ms{font-variant-numeric:tabular-nums}
+.mx .ok{color:var(--grey)}
+.mx .de{display:block;color:var(--grey);font-size:var(--fs-s)}
+.mx td .de{display:inline}
+.mx td.gap{background-image:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 7px)}
+.mx td .chip{display:block}
+.mx td.gap .chip,.mx td.gap .est{display:table;margin-left:auto;background:var(--paper);padding:0 var(--space-0)}
+.est{color:var(--grey);opacity:.6;transform:translateY(var(--space-0));transition:opacity var(--dur) ease-out,transform var(--dur) ease-out,color var(--dur)}
+.lfl .est{opacity:1;color:var(--ink);font-weight:600;transform:none}
+.mx tr.sum th,.mx tr.sum td{font-weight:600;font-size:var(--fs-b)}
+.mx tr.q th,.mx tr.q td{border-top:1px solid var(--ink)}
+.mx tr.l th,.mx tr.l td{border-bottom:1px solid var(--ink);font-size:var(--fs-l)}
+.mx tr.sum .v{display:inline-block;transition:opacity var(--dur) ease-out,transform var(--dur) ease-out}
+.tw:not(.still) tr.l .v{opacity:.32;transform:translateY(var(--space-1))}
+.tw.lfl tr.l .v{opacity:1;transform:none}
+.tw.lfl tr.q .v{opacity:.45}
+.key{display:none;font-size:var(--fs-s);color:var(--grey);margin-top:var(--space-2)}
+.key span{margin-right:var(--space-3)}
+.key b{color:var(--ink)}
+.mode{display:flex;gap:0;margin-bottom:var(--space-4)}
+.mode .pill{border-color:var(--ink)}
+.mode .pill+.pill{border-left:0}
+.legend{font-size:var(--fs-s);color:var(--grey);margin-top:var(--space-3);max-width:70ch}
+.legend .chip{margin-right:var(--space-1)}
+
+/* labels */
+.chip{font-size:var(--fs-s);font-weight:600;line-height:1.3}
+.chip.red{color:var(--red)}
+.chip.yellow,.chip.green{color:var(--ink)}
+.chip.purple{color:var(--grey);font-weight:400}
+
+/* context and inputs */
+.ctx{border-top:1px solid var(--ink)}
+.fs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:var(--space-4);align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
+.seg{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.ctxmsg{margin-top:var(--space-3);font-size:var(--fs-m)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);border-top:1px solid var(--ink);padding-top:var(--space-4)}
+.slot{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.slot.drag{outline:1px dashed var(--ink);outline-offset:var(--space-1)}
+.slot .lt{font-size:var(--fs-l);font-weight:600}
+.slot input[type=text],.slot textarea{width:100%;font:400 var(--fs-b)/1.4 var(--font);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:var(--space-2) var(--space-3)}
+.slot input[type=text]{min-height:var(--ctl-s)}
+.slot textarea{min-height:160px;resize:vertical;font-size:var(--fs-s)}
+.slot input:focus-visible,.slot textarea:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.slot .row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.slot .st{font-size:var(--fs-s);color:var(--grey);min-height:1.3em}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-top:var(--space-5)}
+
+/* results */
+.verdict{font-size:var(--fs-l);line-height:1.45;max-width:58ch}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));column-gap:var(--space-5);margin-top:var(--space-5);border-top:1px solid var(--ink)}
+.tot .c{padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
+.tot .nm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-2)}
+.tot dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-1) var(--space-3);margin:0;font-size:var(--fs-m)}
+.tot dt{color:var(--grey)}
+.tot dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.tot dt.lk{color:var(--ink);font-weight:600;border-top:1px solid var(--rule);padding-top:var(--space-1)}
+.tot dd.lk{font-weight:600;font-size:var(--fs-l);border-top:1px solid var(--rule);padding-top:var(--space-1)}
+.tot .muted{font-size:var(--fs-s);margin-top:var(--space-2)}
+.ordh{margin-top:var(--space-6);font-weight:600}
+.order{list-style:none;margin:var(--space-2) 0 0;padding:0;border-top:1px solid var(--ink)}
+.order li,.find{display:grid;grid-template-columns:120px 28px minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ask,.src{display:block;color:var(--grey);font-size:var(--fs-m);margin-top:var(--space-1)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-4)}
+#finds{border-top:1px solid var(--ink)}
+.ev{margin-top:var(--space-2);font-size:var(--fs-s)}
+.ev summary{cursor:pointer;min-height:var(--ctl-s);display:flex;align-items:center;color:var(--grey);text-decoration:underline}
+.ev pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-s);margin:var(--space-1) 0 0;padding:var(--space-2) var(--space-3);background:var(--faint)}
+.empty{color:var(--grey);padding:var(--space-3) 0}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));column-gap:var(--space-5);border-top:1px solid var(--ink)}
+.qs .c{padding:var(--space-3) 0;border-bottom:1px solid var(--rule);min-width:0}
+.qs ol{margin:var(--space-2) 0 0;padding-left:1.3em}
+.qs li{margin-bottom:var(--space-2)}
+.qa{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-5);margin-top:var(--space-6);border-top:1px solid var(--ink)}
+.sign div{padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
+.sign p{color:var(--grey);margin-top:var(--space-1)}
+.qbar{display:flex;flex-wrap:wrap;gap:var(--space-5);margin-top:var(--space-4)}
+.contact{margin-top:var(--space-6);padding-top:var(--space-3);border-top:1px solid var(--ink);font-size:var(--fs-m)}
+
+/* details */
+.how{border-top:1px solid var(--ink)}
+.how div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,7fr);gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
+.how p{color:var(--grey)}
+.faq{margin-top:var(--space-6);border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;min-height:var(--ctl);display:flex;align-items:center;font-weight:600}
+.faq p{color:var(--grey);padding-bottom:var(--space-3);max-width:62ch}
+.who{border-top:1px solid var(--ink);padding-top:var(--space-3);margin-top:var(--space-5)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-3);padding-top:var(--space-4);padding-bottom:var(--space-6);border-top:1px solid var(--rule);font-size:var(--fs-s);color:var(--grey)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(var(--space-5) + env(safe-area-inset-bottom));z-index:9;max-width:min(92%,520px);padding:var(--space-3) var(--space-4);background:var(--ink);color:var(--on-ink);border-radius:2px;font-size:var(--fs-m);transform:translate(-50%,200%);opacity:0;transition:transform var(--dur) ease-out,opacity var(--dur) ease-out}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:1023px){
+  .hero .txt,.xt{grid-column:1/-1}
+  .hero h1{max-width:20ch}
+  .sec>.hd,.sec>.bd{grid-column:1/-1}
+}
+@media (max-width:760px){
+  :root{--gut:var(--space-4);--fs-h1:34px;--fs-h2:23px}
+  .wide{display:none}
+  .hero{padding-top:var(--space-5);padding-bottom:var(--space-6);row-gap:var(--space-5)}
+  .slots{grid-template-columns:minmax(0,1fr)}
+  .fs,.steps li,.how div{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}
+  .order li,.find{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"chip lt" "txt txt" "amt amt";row-gap:var(--space-1)}
+  .order li>span:nth-child(1),.find>span:nth-child(1){grid-area:chip}
+  .order li>span:nth-child(2),.find>span:nth-child(2){grid-area:lt;text-align:right}
+  .order li>.txt,.find>.txt{grid-area:txt}
+  .order li>.amt,.find>.amt{grid-area:amt;text-align:left}
+  .sign{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .mx{font-size:var(--fs-s)}
+  .mx th,.mx td{padding:var(--space-2) var(--space-1)}
+  .mx thead th:first-child,.mx tbody th{width:32%;padding-left:0}
+  .mx td.gap{padding-left:var(--space-1)}
+  .mx .on{display:none}
+  .mx .est .ab{display:block}
+  .mx tr.sum th,.mx tr.sum td{font-size:var(--fs-s)}
+  .mx tr.l th,.mx tr.l td{font-size:var(--fs-m)}
+  .key{display:block}
+  .priv{font-size:var(--fs-b)}
+  .da .btn{flex:1 1 140px;padding:0 var(--space-3)}
+  .nl{padding:0 var(--space-1)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+  .bar,.hero,#why,#steps,#ctxSec,#inputSec,#how,#team,.filters,.qa,.qbar,.mode,.toast,.ev{display:none!important}
+  .sec{border:0;padding:var(--space-3) 0}
+}
+</style>
+</head>
+<body>
+<header class="bar" data-yhla-floating-surface>
+  <div class="wrap in">
+    <a class="brand" href="#top">ClearDay</a>
+    <nav class="acts" aria-label="Page">
+      <a class="nl wide" href="#steps">How it works</a>
+      <a class="nl" href="#sample" id="navSample">Sample</a>
+      <a class="nl rs" href="#tradeSec" data-s="tradeSec" hidden>Table</a>
+      <a class="nl rs" href="#qSec" data-s="qSec" hidden>Questions</a>
+      <button class="icon js-theme" type="button" aria-label="Switch light or dark" title="Light or dark">
+        <svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.25" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 .75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero wrap g12" id="drop" aria-labelledby="heroH">
+  <div class="txt">
+    <h1 id="heroH">Compare every renovation offer line by line before you sign.</h1>
+    <p class="priv"><b>Nothing leaves your computer.</b> The offers are read in this browser and nothing is sent to a server.</p>
+    <div class="da"><button class="btn pri" type="button" id="heroSample">Try the samples</button><button class="btn" type="button" id="heroUp">Upload your offers</button><input type="file" id="heroFile" multiple accept=".pdf,.xlsx,.csv,.tsv,.txt,application/pdf,text/plain,text/csv" hidden></div>
+    <p class="muted dm">PDF, Excel or CSV. One file per contractor, up to three. You can also drop the files here.</p>
+    <p class="muted dmsg" id="dropMsg" role="status"></p>
+  </div>
+  <figure class="xt">
+    <div class="tw still"><table class="mx" id="xt"><thead><tr><th scope="col">Trade</th><th scope="col" class="num"><span class="lt">A</span><span class="on">Beispiel Bau AG</span><span class="ms">4 missing</span><span class="ms">6'105</span></th><th scope="col" class="num"><span class="lt">B</span><span class="on">Muster Renovationen GmbH</span><span class="ok">Nothing missing</span></th><th scope="col" class="num"><span class="lt">C</span><span class="on">Probe &amp; Partner AG</span><span class="ok">Nothing missing</span></th></tr></thead><tbody><tr><th scope="row">Scaffolding<span class="de">Gerüst</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>4'200</span></td><td class="num">3'360</td><td class="num">5'040</td></tr><tr><th scope="row">Disposal<span class="de">Entsorgung</span></th><td class="num gap"><span class="chip red">Left to you</span><span class="est"><span class="ab">about </span>690</span></td><td class="num">690</td><td class="num"><span class="de">in another line</span></td></tr><tr><th scope="row">Plaster and drywall<span class="de">Gipserarbeiten</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>800</span></td><td class="num">760</td><td class="num">840</td></tr><tr><th scope="row">Final cleaning<span class="de">Bauendreinigung</span></th><td class="num gap"><span class="chip red">Not priced</span><span class="est"><span class="ab">about </span>415</span></td><td class="num">380</td><td class="num">450</td></tr><tr class="sum q"><th scope="row">As quoted</th><td class="num"><span class="v">18'150</span></td><td class="num"><span class="v">26'546</span></td><td class="num"><span class="v">28'598</span></td></tr><tr class="sum l"><th scope="row">Like for like</th><td class="num"><span class="v">24'255</span></td><td class="num"><span class="v">26'546</span></td><td class="num"><span class="v">28'598</span></td></tr></tbody></table></div>
+    <p class="key" id="xkey"><span><b>A</b> Beispiel Bau AG</span><span><b>B</b> Muster Renovationen GmbH</span><span><b>C</b> Probe &amp; Partner AG</span></p>
+    <figcaption class="muted">Three sample offers for one bathroom and a facade repaint, net CHF. A hatched cell is work the offer leaves out, with what the other offers charge for it.</figcaption>
+  </figure>
+</section>
+
+<section class="sec wrap g12" id="why">
+  <div class="hd"><h2>Three offers for the same bathroom never describe the same job.</h2></div>
+  <div class="bd"><p class="body">Each contractor writes the offer in their own words and leaves different work out. Scaffolding, disposal or final cleaning missing from one offer comes back later as an extra. Comparing the totals compares different jobs.</p></div>
+</section>
+
+<section class="sec wrap g12" id="steps">
+  <div class="hd"><h2>From three offers to one table.</h2></div>
+  <div class="bd">
+    <p class="lead">Upload your contractors' offers. ClearDay sorts every line into 18 building trades, shows what is missing, counted twice or likely to come back as an extra, and tells you what to ask each contractor.</p>
+    <ol class="steps">
+      <li><b>Read</b><p>Drop in the offers as PDF, Excel or CSV. They are read in your browser. Nothing leaves your computer.</p></li>
+      <li><b>Sort</b><p>Every line is placed in one of 18 building trades, so the tiling in one offer sits next to the tiling in the others.</p></li>
+      <li><b>Compare</b><p>Work that one offer leaves out is priced at what the others charge for it. Now the totals compare the same job.</p></li>
+      <li><b>Ask</b><p>For each contractor you get the questions to settle before you sign, in German and English, ready to send.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec wrap g12" id="ctxSec">
+  <div class="hd">
+    <h2>About the project</h2>
+    <p class="lead">Optional. Four answers let ClearDay look for work that every offer may have left out, such as an asbestos check in an older building or carrying rubble down the stairs. Leave a question open if you are not sure.</p>
+  </div>
+  <div class="bd">
+    <div class="ctx">
+      <div class="fs"><span>Building</span><div class="seg" data-k="bld"><button class="pill" type="button" data-v="flat" aria-pressed="false">Flat in a block</button><button class="pill" type="button" data-v="house" aria-pressed="false">House</button></div></div>
+      <div class="fs"><span>Built</span><div class="seg" data-k="age"><button class="pill" type="button" data-v="old" aria-pressed="false">Before 1990</button><button class="pill" type="button" data-v="new" aria-pressed="false">1990 or later</button></div></div>
+      <div class="fs"><span>Lift to the rooms</span><div class="seg" data-k="lift"><button class="pill" type="button" data-v="yes" aria-pressed="false">Yes</button><button class="pill" type="button" data-v="no" aria-pressed="false">No, stairs</button><button class="pill" type="button" data-v="ground" aria-pressed="false">Ground floor</button></div></div>
+      <div class="fs"><span>Lived in during the work</span><div class="seg" data-k="live"><button class="pill" type="button" data-v="yes" aria-pressed="false">Yes</button><button class="pill" type="button" data-v="no" aria-pressed="false">No</button></div></div>
+    </div>
+    <p class="muted ctxmsg" id="ctxMsg"></p>
+  </div>
+</section>
+
+<section class="sec wrap g12" id="inputSec">
+  <div class="hd">
+    <h2>The offers</h2>
+    <p class="lead">Each box is one contractor, and one offer is enough to start. Upload up to five PDF, Excel or CSV files per contractor, drop them on a box, or paste the text. To try it now, load three sample offers for a bathroom renovation and a facade repaint. The same samples as files, to test the upload: PDF <a href="../samples/offer-a.pdf">A</a>, <a href="../samples/offer-b.pdf">B</a>, <a href="../samples/offer-c.pdf">C</a>, Excel <a href="../samples/offer-b.xlsx">B</a>, CSV <a href="../samples/offer-c.csv">C</a>.</p>
+  </div>
+  <div class="bd">
+    <div class="slots" id="slots"></div>
+    <div class="run">
+      <button class="pill primary" type="button" id="check">Check offers</button>
+      <button class="pill" type="button" id="sample">Load sample offers</button>
+      <button class="pill ghost" type="button" id="clear">Clear</button>
+      <span class="muted" id="runMsg"></span>
+    </div>
+  </div>
+</section>
+
+<div id="out" hidden>
+<section class="sec wrap g12" id="verdictSec">
+  <div class="hd"><h2>Verdict</h2></div>
+  <div class="bd">
+    <p class="verdict" id="verdict"></p>
+    <div class="tot" id="tot"></div>
+    <p class="ordh" id="ordCap"></p>
+    <ol class="order" id="order"></ol>
+  </div>
+</section>
+
+<section class="sec wrap g12" id="tradeSec">
+  <div class="hd">
+    <h2>One table, trade by trade</h2>
+    <p class="lead">Net amounts in CHF without VAT, one column per offer.</p>
+  </div>
+  <div class="bd">
+    <div class="mode" role="group" aria-label="Totals"><button class="pill on" type="button" data-m="q" aria-pressed="true">As quoted</button><button class="pill" type="button" data-m="l" aria-pressed="false">Like for like</button></div>
+    <div class="tw" id="tw"><table class="mx" id="matrix"></table></div>
+    <p class="key" id="mkey"></p>
+    <p class="legend"><span class="chip red">Not priced</span> the other offers price this work and this one does not; the figure below is what the others charge. <span class="chip red">Left to you</span> the offer names it as your job. <span class="chip yellow">Twice?</span> the same work may be counted twice.</p>
+  </div>
+</section>
+
+<section class="sec wrap g12">
+  <div class="hd">
+    <h2>What to look at</h2>
+    <p class="lead" id="findLead"></p>
+  </div>
+  <div class="bd">
+    <div class="filters" id="filters"></div>
+    <div id="finds"></div>
+  </div>
+</section>
+
+<section class="sec wrap g12" id="qSec">
+  <div class="hd">
+    <h2>Questions to ask before you sign</h2>
+    <p class="lead">One list per contractor, what costs money first. Copy the German version into an email, or print this page.</p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs"></div>
+    <div class="sign">
+      <div><b>Answers in writing</b><p>Ask for a revised offer with every answer written in. What was said on the phone is hard to claim later.</p></div>
+      <div><b>A cap on open items</b><p>Turn hourly and measured items into a fixed price or a cost cap (Kostendach).</p></div>
+      <div><b>Pay for finished work</b><p>Tie each payment to work that is done, not to a date.</p></div>
+      <div><b>Name the terms</b><p>Write down the contract basis, for example SIA 118, the finish date and who may order extras.</p></div>
+    </div>
+    <div class="qbar"><button class="tl" type="button" id="print">Print or save as PDF</button><a class="tl" href="#verdictSec">Back to the verdict</a></div>
+    <p class="contact">Testing with Swiss homeowners. Built by an architect in Basel.</p>
+  </div>
+</section>
+</div>
+
+<section class="sec wrap g12" id="how">
+  <div class="hd"><h2>The details</h2></div>
+  <div class="bd">
+    <div class="how">
+      <div><b>Read</b><p>Text is taken from each PDF page and split into lines: position, description, quantity, unit, unit price, total.</p></div>
+      <div><b>Sort</b><p>Each line is placed in one of 18 trades by its German wording, from Baustelleneinrichtung to Bauendreinigung.</p></div>
+      <div><b>Compare</b><p>Trades are matched across offers. Gaps are priced at the median of the others, unit prices are set against the other offers, sums are recalculated. Your project answers add work that every offer may have left out.</p></div>
+      <div><b>Ask</b><p>Every finding becomes a plain question to the contractor, ready to send in German.</p></div>
+    </div>
+    <div class="faq">
+      <details><summary>Does ClearDay say whether a price is fair?</summary><p>It sets each price against the other offers you add. It holds no price list of its own, so with one offer it checks content, wording and sums, not the price level.</p></details>
+      <details><summary>Where do my offers go?</summary><p>Nowhere. They are read in this browser and are gone when you close the tab, so you do not need to black out names or addresses first.</p></details>
+      <details><summary>Which files work?</summary><p>PDF with a text layer, Excel (.xlsx), CSV and plain text, up to five files per contractor. A scanned PDF or a photo has no text yet: paste the text instead.</p></details>
+      <details><summary>One offer or three?</summary><p>One offer is checked for missing work, wording that can come back as an extra, lump sums and arithmetic. Two or three are also compared trade by trade and price by price.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap g12" id="team">
+  <div class="hd"><h2>Who builds it</h2></div>
+  <div class="bd">
+    <p class="body">An architect in Basel. Reading contractors' offers line by line is part of the work. ClearDay hands that reading to the people who pay for the renovation.</p>
+    <div class="who"><b>Yeonho Lee</b><p class="muted">Architect, Basel</p></div>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><footer><span>ClearDay, Basel. Offer check prototype, November 2026.</span><span>Sample offers are invented.</span></footer></div>
+
+<div class="toast" id="toast" data-yhla-floating-surface role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var root=document.documentElement,KEY="yhla-ui-theme";if(/motion/.test(location.search))root.classList.add("fm");
+  var saved=localStorage.getItem(KEY);
+  root.dataset.theme=saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.querySelector(".js-theme").onclick=function(){root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem(KEY,root.dataset.theme)};
+})();
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function fmt(n){var r=Math.round(n);var s=Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"'");return (r<0?"-":"")+s}
+function fmt2(n){var s=(Math.round(n*100)/100).toFixed(2);var p=s.split(".");return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"'")+"."+p[1]}
+function qn(n){return fmt2(n).replace(/\.00$/,"")}
+function chf(n){return "CHF "+fmt(n)}
+function median(a){var b=a.slice().sort(function(x,y){return x-y});var m=b.length>>1;return b.length?(b.length%2?b[m]:(b[m-1]+b[m])/2):0}
+var toastT;function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove("show")},2600)}
+
+/* trades, in the order of the Swiss building cost plan */
+var TRADES=[
+ {k:"site",en:"Site setup",de:"Baustelleneinrichtung",re:/baustellen-?einrichtung|baustelleninstallation|installationsplatz/i},
+ {k:"scaffold",en:"Scaffolding",de:"Gerüst",re:/ger(ü|ue)st/i},
+ {k:"demo",en:"Demolition",de:"Abbruch und Demontage",re:/abbruch|abbrechen|r(ü|ue)ckbau|demontage|demontieren|herausreissen/i},
+ {k:"disposal",en:"Disposal",de:"Entsorgung",re:/entsorg|mulde|deponie|abfuhr/i},
+ {k:"masonry",en:"Masonry and concrete",de:"Maurerarbeiten",re:/maurer|mauerwerk|beton|durchbruch|vormauerung|unterlagsboden|estrich/i},
+ {k:"windows",en:"Windows",de:"Fenster",re:/fenster|verglasung/i},
+ {k:"roof",en:"Roof and tinwork",de:"Dach und Spengler",re:/\bdach|ziegel|spengler|kamin/i},
+ {k:"facade",en:"Facade",de:"Fassade",re:/fassade|aussenputz|aussend(ä|ae)mmung|aussenw(ä|ae)rmed/i},
+ {k:"elec",en:"Electrical",de:"Elektro",re:/elektr|steckdose|leuchte|lampe|schalter|sicherung|kabel/i},
+ {k:"heat",en:"Heating and ventilation",de:"Heizung und Lüftung",re:/heizung|heizk(ö|oe)rper|radiator|l(ü|ue)ftung|w(ä|ae)rmepumpe/i},
+ {k:"plumb",en:"Plumbing",de:"Sanitär",re:/sanit(ä|ae)r|\bwc\b|lavabo|waschtisch|dusche|badewanne|armatur|siphon|wasserleitung|abwasser|sp(ü|ue)lkasten|vorwand/i},
+ {k:"plaster",en:"Plaster and drywall",de:"Gipserarbeiten",re:/gipser|gips|weissputz|abrieb|trockenbau|st(ä|ae)nderwand|grundputz/i},
+ {k:"joinery",en:"Joinery and doors",de:"Schreinerarbeiten",re:/schreiner|t(ü|ue)re?\b|t(ü|ue)ren|zarge|einbauschrank|spiegelschrank|k(ü|ue)che/i},
+ {k:"tiles",en:"Tiling and sealing",de:"Plattenarbeiten",re:/platte|fliese|keramik|feinsteinzeug|abdichtung|verfugen/i},
+ {k:"floor",en:"Floor coverings",de:"Bodenbeläge",re:/parkett|bodenbelag|laminat|vinyl|linol|teppich/i},
+ {k:"paint",en:"Painting",de:"Malerarbeiten",re:/maler|anstrich|streichen|dispersion|grundier|lasur/i},
+ {k:"clean",en:"Final cleaning",de:"Bauendreinigung",re:/reinigung/i},
+ {k:"fees",en:"Management and permits",de:"Bauleitung und Bewilligung",re:/bauleitung|projektleitung|honorar|koordination|baugesuch|bewilligung/i}
+];
+var T={};TRADES.forEach(function(t,i){t.i=i;T[t.k]=t});
+T.other={k:"other",en:"Other",de:"Diverses",i:99};
+function tradesOf(s){var r=[];TRADES.forEach(function(t){if(t.re.test(s))r.push(t.k)});return r}
+
+/* wording that tends to come back as an extra */
+var RISKS=[
+ {k:"excl",chip:"Left to you",c:"red",re:/exkl\.?|exklusive|nicht inbegriffen|nicht enthalten|bauseit|durch (den )?bauherr|zulasten (des )?bauherr/i,
+  en:"Excluded or left to you.",q:["“%s” is left to me. Who would do it, and what would it cost if you did it?","«%s» ist bauseits bzw. nicht enthalten. Was würde es kosten, wenn Sie es übernehmen?"]},
+ {k:"hours",chip:"By the hour",c:"yellow",re:/regie|nach aufwand|stundenansatz|nach stunden/i,
+  en:"Paid by the hour, so the final amount is open.",q:["“%s” is billed by the hour. How many hours do you expect, and can we agree a cap?","«%s» wird nach Aufwand verrechnet. Mit wie vielen Stunden rechnen Sie, und können wir ein Kostendach vereinbaren?"]},
+ {k:"measure",chip:"By measure",c:"yellow",re:/nach (effektivem )?ausmass|\bca\.|circa|gesch(ä|ae)tzt|sch(ä|ae)tzung/i,
+  en:"Billed by measured quantity, so it can grow.",q:["“%s” will be billed by measured quantity. What is the most it can cost?","«%s» wird nach Ausmass abgerechnet. Mit welchem Höchstbetrag muss ich rechnen?"]},
+ {k:"option",chip:"Option",c:"purple",re:/\boption|optional|eventualposition|wahlweise|alternativ/i,
+  en:"Optional item, not counted in the comparison.",q:["“%s” is listed as an option. Is it in your total, and do I need it?","«%s» ist als Option aufgeführt. Ist sie im Total enthalten, und ist sie nötig?"]},
+ {k:"price",chip:"Price can rise",c:"yellow",re:/teuerung|preisanpassung|indexiert|materialpreis/i,
+  en:"Prices may still rise.",q:["“%s”: can your prices still rise? Can we fix them until the work is finished?","«%s»: Können die Preise noch steigen? Können wir sie bis Bauende fixieren?"]},
+ {k:"time",chip:"Fixed period",c:"yellow",re:/\bmiete|mietdauer|\d+\s*wochen/i,
+  en:"Priced for a fixed period; longer costs more.",q:["“%s” is priced for a fixed period. What does each extra week cost?","«%s» gilt für eine feste Dauer. Was kostet jede weitere Woche?"]},
+ {k:"assume",chip:"Assumption",c:"yellow",re:/annahme|angenommen|vorbehalt|vorausgesetzt|sofern|nach besichtigung/i,
+  en:"The price rests on an assumption.",q:["“%s”: what happens to the price if this assumption turns out wrong?","«%s»: Was passiert mit dem Preis, wenn diese Annahme nicht zutrifft?"]},
+ {k:"vague",chip:"Vague item",c:"yellow",re:/kleinmaterial|diverses|\bdiv\.|unvorhergesehen|\breserve/i,
+  en:"Vague item without clear content.",q:["“%s”: what exactly is included?","«%s»: Was ist darin genau enthalten?"]}
+];
+var R={};RISKS.forEach(function(r){R[r.k]=r});
+function riskOf(s){for(var i=0;i<RISKS.length;i++){if(RISKS[i].re.test(s))return RISKS[i].k}return null}
+
+/* line parser */
+var UNITS={"m2":"m2","m²":"m2","qm":"m2","m3":"m3","m³":"m3","m":"m","lfm":"m","lm":"m","stk":"pc","stk.":"pc","st":"pc","st.":"pc","stück":"pc","h":"h","std":"h","std.":"h","psch":"ls","psch.":"ls","pauschal":"ls","gl":"ls","kg":"kg","to":"t","t":"t"};
+var UL={m2:"m²",m3:"m³",m:"m",pc:"pc",h:"h",ls:"lump sum",kg:"kg",t:"t"};
+function unitOf(t){return UNITS[t.toLowerCase()]||null}
+var NUM=/^-?(?:\d{1,3}(?:['’]\d{3})+|\d+)(?:[.,]\d{1,2})?$|^-?\d{1,3}(?:\.\d{3})+,\d{2}$/;
+function bare(t){return t.replace(/[.,][^\d\s]{1,2}$/,"")}
+function isNum(t){return NUM.test(bare(t))}
+function num(t){t=bare(t);if(/^-?\d{1,3}(?:\.\d{3})+,\d{2}$/.test(t))t=t.replace(/\./g,"").replace(",",".");else t=t.replace(/['’]/g,"").replace(",",".");return parseFloat(t)}
+var SUMRE=/^(total|gesamt|zwischentotal|subtotal|summe|netto|brutto|mwst|mehrwertsteuer|rabatt|skonto|offertsumme|angebotssumme|endbetrag|übertrag)/i;
+var VATIN=/inkl\.?\s*(\d+[.,]?\d*\s*%\s*)?(mwst|mehrwertsteuer)|inklusive\s+(mwst|mehrwertsteuer)/i;
+var STOP={"und":1,"mit":1,"inkl":1,"inklusive":1,"der":1,"die":1,"das":1,"den":1,"dem":1,"des":1,"für":1,"von":1,"auf":1,"aus":1,"zum":1,"zur":1,"bad":1,"liefern":1,"lieferung":1,"montieren":1,"montage":1,"verlegen":1,"sowie":1,"alle":1,"neu":1,"neue":1,"komplett":1};
+function words(s){var o={};(s.toLowerCase().match(/[a-zà-ÿ]{3,}/g)||[]).forEach(function(w){if(!STOP[w])o[w]=1});return o}
+function sim(a,b){var A=words(a),B=words(b),i=0,u=0,k;for(k in A){u++;if(B[k])i++}for(k in B){if(!A[k])u++}return u?i/u:0}
+
+function parseOffer(text,fallback){
+  var lines=text.split(/\r?\n/),o={text:text,lines:lines,statedLn:null,name:"",items:[],notes:[],excluded:{},covered:{},stated:null,vatIncl:false,discount:0};
+  var section=null,first=true;
+  lines.forEach(function(raw,ln){
+    var s=raw.replace(/\s+/g," ").trim();if(!s)return;
+    if(first){first=false;if(!/\d/.test(s)&&!/offerte|angebot|kostenvoranschlag/i.test(s)){o.name=s;return}}
+    var toks=s.split(" ").filter(function(t){return !/^(chf|fr\.?|sfr\.?)$/i.test(t)});
+    var pos=null;
+    if(toks.length>1&&/^\d{1,3}(\.\d{1,3}){0,3}\.?$/.test(toks[0])&&!/^\d/.test(toks[1])){pos=toks.shift()}
+    var i=toks.length-1,total=null,up=null,unit=null,qty=null;
+    if(i>=0&&isNum(toks[i])){total=num(toks[i]);i--;
+      if(i>=0&&isNum(toks[i])){up=num(toks[i]);i--}
+      if(i>=0&&unitOf(toks[i])){unit=unitOf(toks[i]);i--;if(i>=0&&isNum(toks[i])){qty=num(toks[i]);i--}}
+    }
+    var used=toks.length-1-i;
+    var desc=toks.slice(0,i+1).join(" ").replace(/[:\s]+$/,"");
+    if(VATIN.test(s)&&!SUMRE.test(desc))o.vatIncl=true;
+    if(total!=null&&SUMRE.test(desc)){
+      if(/rabatt|skonto/i.test(desc))o.discount+=Math.abs(total);
+      else if(/total|summe|endbetrag/i.test(desc)&&!VATIN.test(desc)&&!/brutto/i.test(desc)){o.stated=total;o.statedLn=ln}
+      return;
+    }
+    if(total!=null&&/[a-zà-ÿ]{3,}/i.test(desc)){
+      if(qty!=null&&up==null&&qty)up=total/qty;
+      if(up!=null&&qty==null&&up)qty=total/up;
+      var tr=tradesOf(desc),trade=tr[0]||section||"other";
+      if(/inkl|inklusive|einschliesslich|komplett/i.test(desc))tr.slice(1).forEach(function(k){o.covered[k]=1});
+      var risk=/mwst|mehrwertsteuer/i.test(desc)?null:riskOf(desc);
+      if(!risk&&unit==="h")risk="hours";
+      o.items.push({ln:ln,pos:pos,desc:desc,qty:qty,unit:unit,up:up,total:total,trade:trade,risk:risk,opt:risk==="option",explicit:used>=4});
+      return;
+    }
+    var tr2=tradesOf(s);
+    if(tr2.length&&s.split(" ").length<=5&&!riskOf(s))section=tr2[0];
+    if(/mwst|mehrwertsteuer/i.test(s))return;
+    var rk=riskOf(s);
+    if(rk){var nt={ln:ln,text:(pos?pos+" ":"")+desc,risk:rk,trade:tr2[0]||section};o.notes.push(nt);if(rk==="excl"&&tr2[0])o.excluded[tr2[0]]=nt}
+  });
+  if(!o.name)o.name=fallback;
+  return o;
+}
+
+/* analysis */
+function analyse(offers,ctx){
+  ctx=ctx||{};
+  var F=[];
+  function add(oi,type,chip,c,trade,text,src,amt,q,ev){F.push({o:oi,type:type,chip:chip,c:c,trade:trade,text:text,src:src,amt:amt||0,q:q,ev:ev||[]})}
+  offers.forEach(function(o){
+    o.f=o.vatIncl?1/1.081:1;o.by={};o.sum=0;o.optSum=0;o.rawSum=0;
+    o.items.forEach(function(it){it.net=it.total*o.f;if(it.opt){o.optSum+=it.net;return}o.rawSum+=it.total;o.sum+=it.net;o.by[it.trade]=(o.by[it.trade]||0)+it.net});
+    o.sum-=o.discount*o.f;
+  });
+  var all={};offers.forEach(function(o){var k;for(k in o.by)all[k]=1;for(k in o.excluded)all[k]=1});
+  offers.forEach(function(o,oi){
+    o.added=0;o.gaps=[];
+    Object.keys(all).sort(function(a,b){return T[a].i-T[b].i}).forEach(function(k){
+      if(k==="other"||o.by[k]||o.covered[k])return;
+      var others=offers.filter(function(x,xi){return xi!==oi&&x.by[k]}).map(function(x){return x.by[k]});
+      if(!others.length)return;
+      var est=median(others),t=T[k],evk=[];
+      offers.forEach(function(x,xi){if(xi!==oi)x.items.forEach(function(y){if(y.trade===k&&!y.opt)evk.push([xi,y.ln])})});
+      o.added+=est;o.gaps.push(k);
+      if(o.excluded[k]){var n=o.excluded[k];
+        add(oi,"excl","Left to you","red",k,t.en+" is left to you (“"+n.text+"”). The other offers price it at about "+chf(est)+".","Line "+(n.ln+1),est,
+          ["“"+n.text+"”: "+t.en.toLowerCase()+" is not in your offer. Who does it, and what would it cost if you did it? The other offers price it at about "+chf(est)+".",
+           "«"+n.text+"»: "+t.de+" ist nicht in Ihrer Offerte enthalten. Wer übernimmt das, und was würde es bei Ihnen kosten? Andere Offerten rechnen mit rund "+chf(est)+"."],[[oi,n.ln]].concat(evk));
+      }else{
+        add(oi,"missing","Not priced","red",k,"No line for "+t.en.toLowerCase()+". The other offers price it at about "+chf(est)+".","",est,
+          ["I find no line for "+t.en.toLowerCase()+" ("+t.de+"). Is it included somewhere else, or will it be billed on top? The other offers price it at about "+chf(est)+".",
+           "In Ihrer Offerte finde ich keine Position für "+t.de+". Ist das an anderer Stelle enthalten oder kommt es zusätzlich dazu? Andere Offerten rechnen mit rund "+chf(est)+"."],evk);
+      }
+    });
+    o.like=o.sum+o.added;
+    if(o.stated!=null){
+      var raw=o.rawSum-o.discount,withOpt=raw+o.optSum/o.f;
+      if(Math.abs(o.stated-raw)>Math.max(2,raw*0.005)){
+        if(o.optSum&&Math.abs(o.stated-withOpt)<=Math.max(2,withOpt*0.005))
+          add(oi,"sum","Option in total","purple",null,"The stated total of "+chf(o.stated)+" includes the optional items.","",o.optSum,
+            ["Your total of "+chf(o.stated)+" includes the optional items. What is the total without them?","Ihr Total von "+chf(o.stated)+" enthält die Optionen. Wie hoch ist es ohne Optionen?"],[[oi,o.statedLn]]);
+        else add(oi,"sum","Sum","red",null,"The lines add up to "+chf(raw)+", the stated total is "+chf(o.stated)+".","",Math.abs(o.stated-raw),
+            ["The lines add up to "+chf(raw)+", but the total says "+chf(o.stated)+". Which is right?","Die Positionen ergeben "+chf(raw)+", das Total lautet "+chf(o.stated)+". Welcher Betrag gilt?"],[[oi,o.statedLn]]);
+      }
+    }
+    o.items.forEach(function(it){
+      var src="Line "+(it.ln+1)+(it.pos?", pos. "+it.pos:"");
+      if(it.explicit&&Math.abs(it.qty*it.up-it.total)>Math.max(1,it.total*0.01))
+        add(oi,"arith","Arithmetic","red",it.trade,"“"+it.desc+"”: "+qn(it.qty)+" × "+fmt2(it.up)+" is "+fmt2(it.qty*it.up)+", not "+fmt2(it.total)+".",src,Math.abs(it.qty*it.up-it.total),
+          ["“"+it.desc+"”: "+qn(it.qty)+" × "+fmt2(it.up)+" gives "+fmt2(it.qty*it.up)+", not "+fmt2(it.total)+". Which is right?","«"+it.desc+"»: "+qn(it.qty)+" × "+fmt2(it.up)+" ergibt "+fmt2(it.qty*it.up)+", nicht "+fmt2(it.total)+". Welcher Betrag gilt?"],[[oi,it.ln]]);
+      if(it.risk){var r=R[it.risk];
+        add(oi,it.risk,r.chip,r.c,it.trade,"“"+it.desc+"”. "+r.en,src,it.opt?it.net:0,[r.q[0].replace("%s",it.desc),r.q[1].replace("%s",it.desc)],[[oi,it.ln]]);}
+      else if(it.unit==="ls"&&it.net>=3000)
+        add(oi,"lump","Lump sum","yellow",it.trade,"“"+it.desc+"” is a lump sum of "+chf(it.net)+" with no breakdown.",src,0,
+          ["“"+it.desc+"” is a lump sum of "+chf(it.total)+". Can you split it into items with quantities?","«"+it.desc+"» ist eine Pauschale von "+chf(it.total)+". Können Sie sie nach Positionen mit Mengen aufschlüsseln?"],[[oi,it.ln]]);
+    });
+    o.notes.forEach(function(n){
+      if(n.risk==="excl"&&o.excluded[n.trade]===n&&o.gaps.indexOf(n.trade)>=0)return;
+      var r=R[n.risk];
+      add(oi,n.risk,r.chip,r.c,n.trade,"“"+n.text+"”. "+r.en,"Line "+(n.ln+1),0,[r.q[0].replace("%s",n.text),r.q[1].replace("%s",n.text)],[[oi,n.ln]]);
+    });
+    var its=o.items.filter(function(x){return !x.opt});
+    for(var a=0;a<its.length;a++)for(var b=a+1;b<its.length;b++){
+      var A=its[a],B=its[b];if(A.trade!==B.trade||A.trade==="other")continue;
+      if(A.trade==="site"||sim(A.desc,B.desc)>=0.6){var sm=Math.min(A.net,B.net);
+        add(oi,"dup","Twice?","yellow",A.trade,"“"+A.desc+"” and “"+B.desc+"” look like the same work.","Lines "+(A.ln+1)+" and "+(B.ln+1),sm,
+          ["“"+A.desc+"” and “"+B.desc+"” look like the same work. Is it charged twice?","«"+A.desc+"» und «"+B.desc+"» scheinen dieselbe Leistung zu sein. Wird sie doppelt verrechnet?"],[[oi,A.ln],[oi,B.ln]]);}
+    }
+  });
+  offers.forEach(function(o,oi){
+    o.items.forEach(function(it){
+      if(it.opt||!it.unit||it.unit==="ls"||it.up==null)return;
+      var ups=[],qs=[],evs=[];
+      offers.forEach(function(x,xi){if(xi===oi)return;
+        var c=x.items.filter(function(y){return !y.opt&&y.trade===it.trade&&y.unit===it.unit&&y.up!=null});
+        var best=null,bs=0;c.forEach(function(y){var v=sim(it.desc,y.desc);if(v>bs){bs=v;best=y}});
+        if(!best&&c.length===1)best=c[0];
+        if(best&&(bs>=0.2||c.length===1)){ups.push(best.up*x.f);qs.push({q:best.qty,n:x.name});evs.push([xi,best.ln])}
+      });
+      if(!ups.length)return;
+      var ref=median(ups),mine=it.up*o.f,src="Line "+(it.ln+1)+(it.pos?", pos. "+it.pos:""),u=UL[it.unit];
+      if(mine>ref*1.3)add(oi,"high","High price","yellow",it.trade,"“"+it.desc+"” at "+fmt2(mine)+" per "+u+"; the other offers are around "+fmt2(ref)+".",src,(mine-ref)*it.qty,
+        ["Your unit price for “"+it.desc+"” is CHF "+fmt2(it.up)+" per "+u+"; the other offers are around CHF "+fmt2(ref/o.f)+". What is included at this price?","Ihr Einheitspreis für «"+it.desc+"» liegt bei CHF "+fmt2(it.up)+" pro "+u+", andere Offerten bei rund CHF "+fmt2(ref/o.f)+". Was ist darin enthalten?"],[[oi,it.ln]].concat(evs));
+      else if(mine<ref*0.6)add(oi,"low","Low price","purple",it.trade,"“"+it.desc+"” at "+fmt2(mine)+" per "+u+" is well below the others ("+fmt2(ref)+").",src,0,
+        ["Your price for “"+it.desc+"” is well below the other offers. Is anything left out?","Ihr Preis für «"+it.desc+"» liegt deutlich unter den anderen Offerten. Fehlt etwas darin?"],[[oi,it.ln]].concat(evs));
+      var other=qs.filter(function(z){return z.q&&it.qty&&(Math.max(z.q,it.qty)/Math.min(z.q,it.qty))>1.2})[0];
+      if(other)add(oi,"qty","Quantity","purple",it.trade,"“"+it.desc+"” counts "+qn(it.qty)+" "+u+"; "+other.n+" counts "+qn(other.q)+" "+u+".",src,0,
+        ["You count "+qn(it.qty)+" "+u+" for “"+it.desc+"”, another offer counts "+qn(other.q)+". How did you measure it?","Sie rechnen bei «"+it.desc+"» mit "+qn(it.qty)+" "+u+", eine andere Offerte mit "+qn(other.q)+". Wie haben Sie die Menge ermittelt?"],[[oi,it.ln]].concat(evs));
+    });
+  });
+  expectFor(offers,ctx).forEach(function(e){add(e.oi,"expect",e.chip,e.c,e.trade,e.text,"",0,e.q,e.ev)});
+  return F;
+}
+
+/* work the project needs, checked against every offer */
+function scopeOf(offers){
+  var s={t:{},txt:offers.map(function(o){return o.text}).join("\n")};
+  offers.forEach(function(o){var k;for(k in o.by)s.t[k]=1;for(k in o.covered)s.t[k]=1;for(k in o.excluded)s.t[k]=1});
+  s.n=Object.keys(s.t).filter(function(k){return k!=="other"}).length;
+  s.demo=!!(s.t.demo||/abbruch|demontage|r(ü|ue)ckbau|herausreissen/i.test(s.txt));
+  s.wet=/dusche|badewanne|nasszone|\bwc\b|lavabo|waschtisch/i.test(s.txt);
+  s.out=!!(s.t.facade||s.t.roof);
+  return s;
+}
+var EXPECT=[
+ {k:"site",trade:"site",need:function(s){return s.n>=3},c:"yellow",en:"site setup (Baustelleneinrichtung)",why:"Access, protection, power and water on site are usually priced as their own line.",
+  q:["I find no site setup (Baustelleneinrichtung). Is it in your prices, or billed on top?","Ich finde keine Position für die Baustelleneinrichtung. Ist sie in Ihren Preisen enthalten oder kommt sie dazu?"]},
+ {k:"disposal",trade:"disposal",need:function(s){return s.demo},c:"red",en:"disposal of rubble (Entsorgung)",why:"Removal work leaves rubble that has to be taken away and paid for.",
+  q:["You remove existing work, but I find no line for disposal (Entsorgung). Who takes the rubble away, and at what cost?","Sie bauen Bestehendes zurück, ich finde aber keine Position für die Entsorgung. Wer entsorgt das Material, und zu welchen Kosten?"]},
+ {k:"scaffold",trade:"scaffold",need:function(s){return s.out},c:"red",en:"scaffolding (Gerüst)",why:"Facade and roof work above the ground floor needs a scaffold.",
+  q:["The facade work needs a scaffold, but I find no line for it. Is it included, who puts it up, and for how many weeks?","Für die Fassadenarbeiten braucht es ein Gerüst, ich finde aber keine Position dafür. Ist es enthalten, wer stellt es, und für wie viele Wochen?"]},
+ {k:"clean",trade:"clean",need:function(s){return s.n>=3},c:"yellow",en:"final cleaning (Bauendreinigung)",why:"After several trades the rooms are handed back dusty unless cleaning is agreed.",
+  q:["I find no final cleaning (Bauendreinigung). Do you hand the rooms back clean, or is that up to me?","Ich finde keine Bauendreinigung. Übergeben Sie die Räume gereinigt, oder ist das meine Sache?"]},
+ {k:"seal",re:/abdicht|dichtschl|dichtbahn|dichtungsbahn/i,need:function(s){return s.wet&&!!s.t.tiles},c:"red",en:"waterproofing under the tiles (Abdichtung)",why:"A shower or wet zone needs a sealed layer under the tiles; without it, leaks show up years later.",
+  q:["I find no waterproofing (Abdichtung) under the tiles in the wet zone. Is it included, and which system do you use?","Ich finde keine Abdichtung der Nasszone unter den Platten. Ist sie enthalten, und welches System verwenden Sie?"]},
+ {k:"asbestos",re:/asbest|schadstoff|\bpcb\b/i,need:function(s,c){return s.demo&&c.age!=="new"},c:function(c){return c.age==="old"?"red":"yellow"},en:"a check for asbestos (Schadstoffabklärung)",
+  why:function(c){return (c.age==="old"?"The building is from before 1990.":"If the building is from before 1990:")+" Suva, the Swiss accident insurer, asks for a check for asbestos before anything is removed. If asbestos is found, the work and the price change."},
+  q:["Is a check for asbestos (Schadstoffabklärung) planned before the removal work? If asbestos is found, what happens to the price and the dates?","Ist vor dem Rückbau eine Schadstoffabklärung (Asbest) vorgesehen? Was geschieht mit Preis und Terminen, wenn Asbest gefunden wird?"]},
+ {k:"dust",re:/staubschutz|staubwand|schutzwand|abdeck|schutzmassnahm|abschott|abkleben/i,need:function(s,c){return c.live==="yes"&&(s.demo||s.n>=2)},c:"yellow",en:"dust protection for the rooms you live in",why:"You stay in the home during the work, so the other rooms need to be closed off and covered.",
+  q:["We live in the home during the work. How do you keep dust out of the other rooms, and is that in the price?","Wir wohnen während der Arbeiten in der Wohnung. Wie schützen Sie die übrigen Räume vor Staub, und ist das im Preis enthalten?"]},
+ {k:"common",re:/treppenhaus|allgemeine r(ä|ae)ume|lift ?schutz|liftschutz|schutz (des |von )?lift/i,need:function(s,c){return c.bld==="flat"&&(s.demo||s.n>=2)},c:"yellow",en:"protection of the shared staircase and lift",why:"In a block of flats the staircase and lift are shared, and the building usually asks for them to be covered during the work.",
+  q:["The staircase and lift are shared with the neighbours. Do you cover and protect them during the work, and is that in the price?","Treppenhaus und Lift werden gemeinsam genutzt. Schützen Sie diese während der Arbeiten, und ist das im Preis enthalten?"]},
+ {k:"carry",re:/materialtransport|transport|hinauftrag|heruntertrag|\bkran|bauaufzug/i,need:function(s,c){return c.lift==="no"&&(s.demo||s.n>=2)},c:"yellow",en:"carrying material up and down the stairs",why:"There is no lift, so material and rubble go by the stairs, and that time is paid by someone.",
+  q:["There is no lift. Is carrying material and rubble up and down the stairs in your price?","Es gibt keinen Lift. Ist das Hinauf- und Hinuntertragen von Material und Bauschutt in Ihrem Preis enthalten?"]},
+ {k:"sina",re:/sicherheitsnachweis|\bsina\b|schlusskontrolle|abnahmekontrolle/i,need:function(s){return !!s.t.elec},c:"yellow",en:"the electrical safety certificate (Sicherheitsnachweis)",why:"After electrical installation work, Swiss rules ask for a safety certificate to be handed to the owner.",
+  q:["After the electrical work, will you hand over the safety certificate (Sicherheitsnachweis), and is it in the price?","Erhalte ich nach den Elektroarbeiten den Sicherheitsnachweis, und ist er im Preis enthalten?"]}
+];
+function expectFor(offers,ctx){
+  var s=scopeOf(offers),out=[];
+  EXPECT.forEach(function(e){
+    if(!e.need(s,ctx))return;
+    var has=offers.map(function(o){return e.trade?!!(o.by[e.trade]||o.covered[e.trade]||o.excluded[e.trade]):e.re.test(o.text)});
+    if(e.trade&&has.some(Boolean))return;
+    var c=typeof e.c==="function"?e.c(ctx):e.c,why=typeof e.why==="function"?e.why(ctx):e.why;
+    offers.forEach(function(o,oi){
+      if(has[oi])return;
+      var ev=[],who=[];
+      offers.forEach(function(x,xi){if(xi===oi||!has[xi])return;who.push(x.lt);x.lines.forEach(function(l,ln){if(e.re.test(l))ev.push([xi,ln])})});
+      var text=who.length?who.join(" and ")+" "+(who.length>1?"mention ":"mentions ")+e.en+"; this offer does not. "+why:(offers.length>1?"No offer mentions ":"The offer does not mention ")+e.en+". "+why;
+      out.push({oi:oi,chip:who.length?"Not mentioned":(offers.length>1?"In no offer":"Not in the offer"),c:c,trade:e.trade||null,text:text,ev:ev,q:e.q});
+    });
+  });
+  return out;
+}
+
+/* interface */
+var LT=["A","B","C"];
+var slots=$("#slots");
+LT.forEach(function(l,i){
+  var d=document.createElement("div");d.className="slot";d.dataset.i=i;
+  d.innerHTML='<div class="lt">'+l+'</div><input type="text" placeholder="Contractor name (read from the offer if empty)" aria-label="Contractor '+l+'">'+
+   '<div class="row"><label class="pill"><input type="file" multiple accept=".pdf,.xlsx,.csv,.tsv,.txt,application/pdf,text/plain,text/csv" hidden>Upload files</label><button class="pill ghost" type="button" data-x>Empty</button></div>'+
+   '<textarea spellcheck="false" placeholder="Or paste the offer text here. One line per position: description, quantity, unit, unit price, total." aria-label="Offer '+l+' text"></textarea><div class="st"></div>';
+  slots.appendChild(d);
+  var ta=$("textarea",d),st=$(".st",d),fi=$("input[type=file]",d);
+  fi.onchange=async function(){if(fi.files.length)await readFiles(fi.files,d);fi.value=""};
+  $("[data-x]",d).onclick=function(){ta.value="";$("input[type=text]",d).value="";st.textContent=""};
+  d.addEventListener("dragover",function(e){e.preventDefault();d.classList.add("drag")});
+  d.addEventListener("dragleave",function(){d.classList.remove("drag")});
+  d.addEventListener("drop",function(e){e.preventDefault();d.classList.remove("drag");if(e.dataTransfer.files.length)readFiles(e.dataTransfer.files,d)});
+});
+var pdfjsP=null;
+function loadPdf(){if(!pdfjsP)pdfjsP=import("../vendor/pdf.min.mjs").then(function(m){m.GlobalWorkerOptions.workerSrc="../vendor/pdf.worker.min.mjs";return m});return pdfjsP}
+async function pdfText(file){
+  var pdfjs=await loadPdf(),doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+  for(var p=1;p<=doc.numPages;p++){
+    var page=await doc.getPage(p),tc=await page.getTextContent(),rows=[];
+    tc.items.forEach(function(it){if(!it.str||!it.str.trim())return;var x=it.transform[4],y=it.transform[5],r=null;
+      for(var j=0;j<rows.length;j++)if(Math.abs(rows[j].y-y)<3){r=rows[j];break}
+      if(!r){r={y:y,parts:[]};rows.push(r)}r.parts.push({x:x,s:it.str.trim()})});
+    rows.sort(function(a,b){return b.y-a.y});
+    rows.forEach(function(r){r.parts.sort(function(a,b){return a.x-b.x});out.push(r.parts.map(function(q){return q.s}).join(" "))});
+  }
+  return {text:out.join("\n"),pages:doc.numPages};
+}
+function csvText(t){
+  var ls=t.replace(/^\uFEFF/,"").split(/\r?\n/),h=ls[0]||"";
+  var sep=[";","\t",","].sort(function(a,b){return h.split(b).length-h.split(a).length})[0];
+  return ls.map(function(l){var c=[],cur="",q=false;
+    for(var i=0;i<l.length;i++){var ch=l[i];if(ch==='"'){if(q&&l[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===sep&&!q){c.push(cur);cur=""}else cur+=ch}
+    c.push(cur);return c.map(function(x){return x.trim()}).filter(Boolean).join(" ")}).join("\n");
+}
+async function unzip(buf){
+  var v=new DataView(buf),u8=new Uint8Array(buf),e=-1,td=new TextDecoder();
+  for(var i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){if(v.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error("not a zip file");
+  var n=v.getUint16(e+10,true),p=v.getUint32(e+16,true),files={};
+  for(var k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)break;
+    var nl=v.getUint16(p+28,true);
+    files[td.decode(u8.subarray(p+46,p+46+nl))]={m:v.getUint16(p+10,true),cs:v.getUint32(p+20,true),lo:v.getUint32(p+42,true)};
+    p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+  return {names:Object.keys(files),read:async function(name){var f=files[name];if(!f)return null;
+    var st=f.lo+30+v.getUint16(f.lo+26,true)+v.getUint16(f.lo+28,true),d=u8.slice(st,st+f.cs);
+    if(f.m===0)return td.decode(d);
+    return await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}};
+}
+async function xlsxText(file){
+  var z=await unzip(await file.arrayBuffer()),P=new DOMParser(),ss=[],out=[];
+  var sx=await z.read("xl/sharedStrings.xml");
+  if(sx)[].forEach.call(P.parseFromString(sx,"application/xml").getElementsByTagName("si"),function(si){
+    var t="";[].forEach.call(si.getElementsByTagName("t"),function(x){if(x.parentNode.nodeName!=="rPh")t+=x.textContent});ss.push(t)});
+  var sheets=z.names.filter(function(n){return /^xl\/worksheets\/sheet\d+\.xml$/.test(n)}).sort(function(a,b){return parseInt(a.replace(/\D/g,""),10)-parseInt(b.replace(/\D/g,""),10)});
+  for(var i=0;i<sheets.length;i++){
+    [].forEach.call(P.parseFromString(await z.read(sheets[i]),"application/xml").getElementsByTagName("row"),function(r){
+      var cells=[];
+      [].forEach.call(r.getElementsByTagName("c"),function(c){var t=c.getAttribute("t"),vv=c.getElementsByTagName("v")[0],val="";
+        if(t==="s"&&vv)val=ss[+vv.textContent]||"";
+        else if(t==="inlineStr")val=[].map.call(c.getElementsByTagName("t"),function(x){return x.textContent}).join("");
+        else if(vv){val=vv.textContent;if(t!=="str"&&t!=="b"&&/^-?\d+(\.\d+)?(e-?\d+)?$/i.test(val)){var nm=+val;val=Number.isInteger(nm)?String(nm):nm.toFixed(2)}}
+        val=String(val).replace(/\s+/g," ").trim();if(val)cells.push(val)});
+      if(cells.length)out.push(cells.join(" "))});
+  }
+  return {text:out.join("\n"),rows:out.length};
+}
+async function readFiles(list,d){
+  var st=$(".st",d),ta=$("textarea",d),files=[].slice.call(list),parts=[],ok=[],warn=[];
+  if(files.length>5){warn.push("Only the first five files are read.");files=files.slice(0,5)}
+  for(var i=0;i<files.length;i++){var file=files[i],nm=file.name;
+    try{
+      if(/pdf/i.test(file.type)||/\.pdf$/i.test(nm)){st.textContent="Reading "+nm+" ...";var r=await pdfText(file);
+        if(r.text.replace(/\s/g,"").length<40){warn.push(nm+" has no text layer, so it looks scanned. Paste the text for now.");continue}
+        parts.push(r.text);ok.push(nm+", "+r.pages+(r.pages>1?" pages":" page"))}
+      else if(/\.xlsx$/i.test(nm)){st.textContent="Reading "+nm+" ...";var x=await xlsxText(file);
+        if(!x.rows){warn.push(nm+" has no filled rows.");continue}
+        parts.push(x.text);ok.push(nm+", "+x.rows+" rows")}
+      else if(/\.xls$/i.test(nm)){warn.push(nm+" is the old Excel format. Save it as .xlsx or CSV.")}
+      else if(/^image\//.test(file.type)||/\.(jpe?g|png|heic|webp)$/i.test(nm)){warn.push(nm+": photos are not read yet. Upload the PDF or paste the text.")}
+      else if(/\.(csv|tsv)$/i.test(nm)||/csv/i.test(file.type)){parts.push(csvText(await file.text()));ok.push(nm)}
+      else{parts.push(await file.text());ok.push(nm)}
+    }catch(e){warn.push("Could not read "+nm+".");console.error(e)}
+  }
+  if(parts.length)ta.value=parts.join("\n");
+  st.textContent=((ok.length?ok.join("; ")+" read. ":"")+warn.join(" ")).trim();
+}
+
+var SAMPLES=[
+"Beispiel Bau AG\nOfferte Nr. 2026-114 Badsanierung und Fassadenanstrich\nAlle Preise in CHF exkl. MwSt.\nPos. Beschreibung Menge Einheit Preis Total\n1 Baustelleneinrichtung\n1.01 Baustelleneinrichtung und Schutzmassnahmen 1 psch 850.00 850.00\n2 Abbruch\n2.01 Abbruch Wandplatten Bad 24 m2 28.00 672.00\n2.02 Demontage Sanitärapparate 1 psch 380.00 380.00\n2.03 Entsorgung bauseits\n3 Sanitär\n3.01 Waschtisch mit Armatur liefern und montieren 1 Stk 1'450.00 1'450.00\n3.02 Wand-WC mit Vorwandelement 1 Stk 1'980.00 1'980.00\n3.03 Bodenebene Dusche inkl. Ablauf 1 Stk 2'600.00 2'600.00\n3.04 Anpassung Wasserleitungen nach Aufwand 8 h 105.00 840.00\n4 Elektro\n4.01 Steckdosen und Leuchten Bad nach Aufwand 6 h 98.00 588.00\n5 Plattenarbeiten\n5.01 Abdichtung Nasszone 12 m2 42.00 504.00\n5.02 Wandplatten Feinsteinzeug verlegen 24 m2 92.00 2'208.00\n5.03 Bodenplatten verlegen 6 m2 98.00 588.00\n6 Malerarbeiten Fassade\n6.01 Fassade reinigen und grundieren 180 m2 9.50 1'710.00\n6.02 Fassade streichen 2x Dispersion 180 m2 21.00 3'780.00\nAnnahme: Untergrund tragfähig, keine Risse\nTotal netto 18'150.00",
+"Muster Renovationen GmbH\nOfferte 0457 Bad und Fassade\nPreise exkl. MwSt.\n1 Baustelleneinrichtung 1 psch 1'200.00 1'200.00\n2 Fassadengerüst inkl. Auf- und Abbau 210 m2 16.00 3'360.00\n3 Abbruch Wandplatten und Bodenplatten 30 m2 26.00 780.00\n4 Demontage Sanitärapparate 1 psch 420.00 420.00\n5 Entsorgung Mulde 3 m3 230.00 690.00\n6 Sanitär: Baustelleneinrichtung 1 psch 450.00 450.00\n7 Waschtisch mit Armatur liefern und montieren 1 Stk 1'380.00 1'380.00\n8 Wand-WC inkl. Vorwandelement 1 Stk 2'050.00 2'050.00\n9 Bodenebene Dusche mit Rinne 1 Stk 2'750.00 2'750.00\n10 Wasserleitungen anpassen 1 psch 900.00 900.00\n11 Elektroinstallation Bad 1 psch 1'100.00 1'100.00\n12 Gipserarbeiten Wände ausbessern 20 m2 38.00 760.00\n13 Abdichtung Nasszone 12 m2 45.00 540.00\n14 Wandplatten verlegen 24 m2 138.00 3'312.00\n15 Bodenplatten verlegen 6 m2 104.00 624.00\n16 Fassade reinigen und grundieren 180 m2 10.00 1'800.00\n17 Fassadenanstrich 2x 180 m2 22.50 4'050.00\n18 Bauendreinigung 1 psch 380.00 380.00\nTotal exkl. MwSt. 26'546.00",
+"Probe & Partner AG\nAngebot 26-311 Sanierung Bad, Anstrich Fassade\nPreise in CHF exkl. MwSt. 8.1%\n1 Baustelleneinrichtung 1 psch 1'400.00 1'400.00\n2 Fassadengerüst Miete 4 Wochen 210 m2 24.00 5'040.00\n3 Abbruch Bad komplett inkl. Entsorgung 1 psch 1'950.00 1'950.00\n4 Sanitärarbeiten komplett (Waschtisch, Wand-WC, Dusche, Leitungen) 1 psch 7'900.00 7'900.00\n5 Elektroarbeiten Bad 1 psch 1'250.00 1'250.00\n6 Gipser Wände ausbessern nach Ausmass 20 m2 42.00 840.00\n7 Abdichtung Nasszone 12 m2 48.00 576.00\n8 Wandplatten verlegen 24 m2 95.00 2'280.00\n9 Bodenplatten verlegen 6 m2 102.00 612.00\n10 Fassade reinigen und grundieren 180 m2 11.00 1'980.00\n11 Fassade streichen 2x Silikonharzfarbe 180 m2 24.00 4'320.00\n12 Bauendreinigung 1 psch 450.00 450.00\n13 Option: Fensterbänke ersetzen 4 Stk 380.00 1'520.00\nTeuerung vorbehalten\nTotal netto 28'598.00\nMwSt 8.1% 2'316.44\nTotal inkl. MwSt. 30'914.44"
+];
+var CTX={bld:"",age:"",lift:"",live:""};
+function showCtx(){[].forEach.call(document.querySelectorAll(".seg"),function(g){var k=g.dataset.k;[].forEach.call(g.children,function(b){var on=b.dataset.v===CTX[k];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})})}
+[].forEach.call(document.querySelectorAll(".seg"),function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  var k=g.dataset.k;CTX[k]=CTX[k]===b.dataset.v?"":b.dataset.v;showCtx();$("#ctxMsg").textContent="";if(LAST)run(true)})});
+$("#sample").onclick=function(){
+  [].forEach.call(slots.children,function(d,i){$("textarea",d).value=SAMPLES[i];$("input[type=text]",d).value="";$(".st",d).textContent="Sample offer "+LT[i]+" loaded. Invented for the demo."});
+  CTX={bld:"house",age:"old",lift:"ground",live:"yes"};showCtx();
+  $("#ctxMsg").textContent="Sample project: a house from 1975, lived in during the work. Change any answer to see the checks move.";
+  run();
+};
+$("#print").onclick=function(){window.print()};
+$("#clear").onclick=function(){LAST=null;[].forEach.call(slots.children,function(d){$("textarea",d).value="";$("input[type=text]",d).value="";$(".st",d).textContent=""});$("#out").hidden=true;showNav(false);$("#runMsg").textContent="";$("#dropMsg").textContent=""};
+$("#check").onclick=function(){run()};
+function showNav(on){[].forEach.call(document.querySelectorAll(".rs"),function(a){a.hidden=!on});spy()}
+function spy(){var cur=null;[].forEach.call(document.querySelectorAll(".rs"),function(a){var el=document.getElementById(a.dataset.s);if(!a.hidden&&el&&el.getBoundingClientRect().top<=120)cur=a});
+  [].forEach.call(document.querySelectorAll(".rs"),function(a){a.classList.toggle("on",a===cur);if(a===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
+window.addEventListener("scroll",spy,{passive:true});
+async function heroFiles(list){
+  var files=[].slice.call(list),ds=[].slice.call(slots.children),msg=$("#dropMsg"),note="";
+  if(!files.length)return;
+  if(files.length>3){note="Three contractors at most, so the first three files were taken. For several files from one contractor, use that contractor's box further down. ";files=files.slice(0,3)}
+  var free=ds.filter(function(d){return !$("textarea",d).value.trim()});if(free.length<files.length)free=ds;
+  msg.textContent="Reading "+files.length+(files.length>1?" files":" file")+" ...";
+  for(var i=0;i<files.length;i++){$("input[type=text]",free[i]).value="";await readFiles([files[i]],free[i])}
+  msg.textContent=note+files.map(function(f,i){return f.name+" as offer "+LT[+free[i].dataset.i]}).join(", ")+".";
+  run();if($("#out").hidden)$("#inputSec").scrollIntoView({behavior:"smooth",block:"start"});
+}
+(function(){var dz=$("#drop"),hf=$("#heroFile");
+  $("#heroUp").onclick=function(){hf.click()};
+  hf.onchange=async function(){if(hf.files.length)await heroFiles(hf.files);hf.value=""};
+  dz.addEventListener("dragover",function(e){e.preventDefault();dz.classList.add("drag")});
+  dz.addEventListener("dragleave",function(){dz.classList.remove("drag")});
+  dz.addEventListener("drop",function(e){e.preventDefault();dz.classList.remove("drag");if(e.dataTransfer.files.length)heroFiles(e.dataTransfer.files)});
+  $("#heroSample").onclick=function(){$("#sample").onclick()};
+  $("#navSample").onclick=function(e){e.preventDefault();$("#sample").onclick()};
+})();
+
+var LAST=null,FILTER="all";
+function run(quiet){
+  var offers=[];
+  [].forEach.call(slots.children,function(d,i){var t=$("textarea",d).value.trim();if(!t)return;
+    var o=parseOffer(t,"Offer "+LT[i]);var nm=$("input[type=text]",d).value.trim();if(nm)o.name=nm;o.lt=LT[i];offers.push(o)});
+  if(!offers.length){$("#runMsg").textContent="Add at least one offer.";return}
+  var bad=offers.filter(function(o){return o.items.length<2});
+  if(bad.length){$("#runMsg").textContent="No priced lines found in offer "+bad.map(function(o){return o.lt}).join(", ")+".";return}
+  $("#runMsg").textContent="";
+  LAST={offers:offers,F:analyse(offers,CTX)};if(!quiet)FILTER="all";render();
+  $("#out").hidden=false;showNav(true);if(!quiet)$("#out").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function gapList(o){var g=o.gaps.map(function(k){return T[k].en.toLowerCase()});if(!g.length)return "nothing";return g.length===1?g[0]:g.slice(0,-1).join(", ")+" and "+g[g.length-1]}
+var RANK={red:0,yellow:1,purple:2};
+function questionsFor(F,oi){var seen={};return F.filter(function(f){return f.o===oi}).sort(function(a,b){return RANK[a.c]-RANK[b.c]||b.amt-a.amt}).filter(function(f){if(seen[f.q[0]])return false;seen[f.q[0]]=1;return true})}
+function evHtml(f){
+  if(!f.ev||!f.ev.length)return "";var seen={};
+  var rows=f.ev.filter(function(e){var k=e[0]+":"+e[1];if(seen[k]||e[1]==null)return false;seen[k]=1;return true}).map(function(e){var o=LAST.offers[e[0]];
+    return o.lt+", line "+(e[1]+1)+"   "+esc(String(o.lines[e[1]]||"").replace(/\s+/g," ").trim())});
+  return rows.length?'<details class="ev"><summary>Show the offer lines</summary><pre>'+rows.join("\n")+'</pre></details>':"";
+}
+function render(){
+  var offers=LAST.offers,F=LAST.F;
+  var byStated=offers.slice().sort(function(a,b){return a.sum-b.sum}),byLike=offers.slice().sort(function(a,b){return a.like-b.like});
+  var cs=byStated[0],cl=byLike[0],v;
+  if(offers.length===1){var nr=F.filter(function(f){return f.c==="red"}).length;
+    v="<em>"+esc(cs.name)+"</em> comes to "+chf(cs.sum)+" without VAT. "+(F.length?F.length+(F.length>1?" things":" thing")+" to settle before you sign"+(nr?", "+nr+" of them cost money for sure":"")+".":"Nothing stands out.")+" Add a second offer to compare prices.";}
+  else if(cs===cl&&cs.added<1)v="<em>"+esc(cs.name)+"</em> is the lowest offer at "+chf(cs.sum)+" and stays lowest when the offers are made comparable.";
+  else if(cs===cl)v="<em>"+esc(cs.name)+"</em> is lowest at "+chf(cs.sum)+", but it leaves out "+gapList(cs)+". Priced like the others it comes to "+chf(cs.like)+", still "+chf(byLike[1].like-cs.like)+" below "+esc(byLike[1].name)+".";
+  else v="<em>"+esc(cs.name)+"</em> looks lowest at "+chf(cs.sum)+", but it leaves out "+gapList(cs)+". Made comparable, <em>"+esc(cl.name)+"</em> is lowest at "+chf(cl.like)+".";
+  $("#verdict").innerHTML=v;
+  $("#tot").innerHTML=offers.map(function(o,oi){
+    var n=F.filter(function(f){return f.o===oi}).length;
+    return '<div class="c"><div class="nm"><b>'+o.lt+'  '+esc(o.name)+'</b>'+(o===cl&&offers.length>1?'<span class="chip green">Lowest like for like</span>':'')+'</div>'+
+      '<dl><dt>In the offer</dt><dd>'+chf(o.sum)+'</dd><dt>Added for missing work</dt><dd>'+(o.added?chf(o.added):"0")+'</dd>'+
+      (o.optSum?'<dt>Options, not counted</dt><dd>'+chf(o.optSum)+'</dd>':'')+
+      '<dt class="lk">Like for like, without VAT'+(o.vatIncl?', VAT removed':'')+'</dt><dd class="lk">'+chf(o.like)+'</dd></dl>'+
+      '<p class="muted">'+n+' things to check</p></div>';
+  }).join("");
+  var seenT={},top=[];
+  F.slice().sort(function(a,b){return RANK[a.c]-RANK[b.c]||b.amt-a.amt||a.o-b.o}).forEach(function(f){
+    if(f.type==="expect"&&f.chip!=="Not mentioned"){if(seenT[f.text]){seenT[f.text].lts.push(offers[f.o].lt);return}f=Object.assign({},f,{lts:[offers[f.o].lt]});seenT[f.text]=f}
+    top.push(f)});
+  var nTop=top.length;top=top.slice(0,6);
+  $("#ordCap").textContent=F.length?"Settle these first, "+top.length+" of "+nTop:"";
+  $("#order").innerHTML=top.map(function(f){var o=offers[f.o];
+    return '<li><span><span class="chip '+f.c+'">'+f.chip+'</span></span><span>'+(f.lts?f.lts.join(" "):o.lt)+'</span><span class="txt">'+esc(f.lts&&f.lts.length>1?f.text.replace("No offer mentions","None of the offers mentions"):f.text)+'<span class="ask">Ask: '+esc(f.q[0])+'</span></span><span class="amt">'+(f.amt>=1?chf(f.amt):"")+'</span></li>'}).join("");
+  $("#matrix").innerHTML=matrixHtml(offers,F,null);$("#mkey").innerHTML=keyHtml(offers);setMode(MODE);
+  var groups=[["all","All"],["cost","Missing or left to you"],["price","Prices and quantities"],["extra","Possible extras"],["check","Sums and duplicates"]];
+  function grp(f){return /missing|excl|expect/.test(f.type)?"cost":/high|low|qty/.test(f.type)?"price":/dup|sum|arith/.test(f.type)?"check":"extra"}
+  $("#filters").innerHTML=groups.map(function(g){var n=g[0]==="all"?F.length:F.filter(function(f){return grp(f)===g[0]}).length;
+    return '<button class="pill'+(FILTER===g[0]?' on':'')+'" type="button" data-f="'+g[0]+'"'+(n?'':' disabled')+'>'+g[1]+' '+n+'</button>'}).join("");
+  [].forEach.call($("#filters").children,function(b){b.onclick=function(){FILTER=b.dataset.f;render()}});
+  var list=F.filter(function(f){return FILTER==="all"||grp(f)===FILTER}).sort(function(a,b){return RANK[a.c]-RANK[b.c]||b.amt-a.amt||a.o-b.o});
+  $("#findLead").textContent=F.length+(F.length===1?" finding":" findings")+(offers.length>1?" across "+offers.length+" offers":"")+". Red labels cost money for sure, black ones may cost money, grey ones are worth a look. Open a finding to see the offer lines it rests on.";
+  $("#finds").innerHTML=list.length?list.map(function(f){var o=offers[f.o];
+    return '<div class="find"><span><span class="chip '+f.c+'">'+f.chip+'</span></span><span>'+o.lt+'</span><div class="txt">'+esc(f.text)+'<span class="src">'+esc(o.name)+(f.trade&&T[f.trade]?", "+T[f.trade].en.toLowerCase():"")+(f.src?", "+esc(f.src):"")+'</span>'+evHtml(f)+'</div><span class="amt">'+(f.amt>=1?chf(f.amt):"")+'</span></div>'}).join(""):'<p class="empty">Nothing in this group.</p>';
+  $("#qs").innerHTML=offers.map(function(o,oi){
+    var qs=questionsFor(F,oi);
+    return '<div class="c"><div class="nm"><b>'+o.lt+'  '+esc(o.name)+'</b></div>'+(qs.length?'<ol>'+qs.map(function(f){return '<li>'+esc(f.q[0])+'</li>'}).join("")+'</ol>':'<p class="empty">No questions.</p>')+
+      '<div class="qa"><button class="tl" type="button" data-cq="'+oi+'" data-l="1">Copy in German</button><button class="tl" type="button" data-cq="'+oi+'" data-l="0">Copy in English</button></div></div>';
+  }).join("");
+  [].forEach.call(document.querySelectorAll("[data-cq]"),function(b){b.onclick=function(){
+    var oi=+b.dataset.cq,l=+b.dataset.l,o=offers[oi],qs=questionsFor(F,oi);
+    var head=l?"Guten Tag\n\nVielen Dank für Ihre Offerte. Bevor ich mich entscheide, habe ich folgende Fragen:\n\n":"Hello\n\nThank you for your offer. Before I decide, I have the following questions:\n\n";
+    var foot=l?"\n\nFreundliche Grüsse":"\n\nKind regards";
+    var t=head+qs.map(function(f,i){return (i+1)+". "+f.q[l]}).join("\n")+foot;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Questions for "+o.name+" copied.")},function(){toast("Copy failed. Select the list and copy it by hand.")});
+  }});
+}
+/* ledger table: shared by the hero excerpt and the results */
+var MODE="q";
+function tradeKeys(offers){var keys={};offers.forEach(function(o){for(var k in o.by)keys[k]=1;o.gaps.forEach(function(k){keys[k]=1})});
+  return Object.keys(keys).sort(function(a,b){return T[a].i-T[b].i})}
+function headHtml(offers){
+  return '<thead><tr><th scope="col">Trade</th>'+offers.map(function(o){var n=o.gaps.length;
+    return '<th scope="col" class="num"><span class="lt">'+o.lt+'</span><span class="on">'+esc(o.name)+'</span>'+
+      (n?'<span class="ms">'+n+' missing</span><span class="ms">'+fmt(o.added)+'</span>':'<span class="ok">Nothing missing</span>')+'</th>'}).join("")+'</tr></thead>'}
+function cellHtml(o,oi,k,offers,F){
+  if(o.by[k]){var dup=F.some(function(f){return f.o===oi&&f.type==="dup"&&f.trade===k});
+    return '<td class="num">'+fmt(o.by[k])+(dup?' <span class="chip yellow">Twice?</span>':'')+'</td>'}
+  if(o.gaps.indexOf(k)>=0)return '<td class="num gap"><span class="chip red">'+(o.excluded[k]?"Left to you":"Not priced")+'</span><span class="est"><span class="ab">about </span>'+fmt(median(offers.filter(function(x){return x.by[k]}).map(function(x){return x.by[k]})))+'</span></td>';
+  if(o.covered[k])return '<td class="num"><span class="de">in another line</span></td>';
+  return '<td class="num"><span class="de">none</span></td>'}
+function matrixHtml(offers,F,only){
+  var h=headHtml(offers)+'<tbody>';
+  (only||tradeKeys(offers)).forEach(function(k){
+    h+='<tr><th scope="row">'+T[k].en+'<span class="de">'+T[k].de+'</span></th>'+offers.map(function(o,oi){return cellHtml(o,oi,k,offers,F)}).join("")+'</tr>'});
+  h+='<tr class="sum q"><th scope="row">As quoted</th>'+offers.map(function(o){return '<td class="num"><span class="v">'+fmt(o.sum)+'</span></td>'}).join("")+'</tr>';
+  h+='<tr class="sum l"><th scope="row">Like for like</th>'+offers.map(function(o){return '<td class="num"><span class="v">'+fmt(o.like)+'</span></td>'}).join("")+'</tr></tbody>';
+  return h}
+function keyHtml(offers){return offers.map(function(o){return '<span><b>'+o.lt+'</b> '+esc(o.name)+'</span>'}).join("")}
+function setMode(m){MODE=m;$("#tw").classList.toggle("lfl",m==="l");
+  [].forEach.call(document.querySelectorAll(".mode [data-m]"),function(b){var on=b.dataset.m===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+[].forEach.call(document.querySelectorAll(".mode [data-m]"),function(b){b.onclick=function(){setMode(b.dataset.m)}});
+(function(){try{
+  var offers=SAMPLES.map(function(t,i){var o=parseOffer(t,"Offer "+LT[i]);o.lt=LT[i];return o});
+  var F=analyse(offers,{bld:"house",age:"old",lift:"ground",live:"yes"});
+  var only=tradeKeys(offers).filter(function(k){return offers.some(function(o){return o.gaps.indexOf(k)>=0})});
+  if(!only.length)only=tradeKeys(offers).slice(0,4);
+  $("#xt").innerHTML=matrixHtml(offers,F,only);$("#xkey").innerHTML=keyHtml(offers);
+}catch(e){console.warn(e)}})();
+window.ClearDay={parseOffer:parseOffer,analyse:analyse,samples:SAMPLES,csvText:csvText,xlsxText:xlsxText};
+if(location.hash==="#sample"){$("#sample").onclick();setTimeout(function(){$("#out").scrollIntoView()},50)}
+})();
+</script>
+<!-- Direction check: Unslop signs list by heydamir, CC BY 4.0, https://github.com/heydamir/unslop -->
+</body>
+</html>
